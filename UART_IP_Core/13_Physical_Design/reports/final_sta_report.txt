@@ -1,0 +1,343 @@
+OpenROAD 26Q4-4911-gb6acd764df 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[WARNING RCX-0514] The ext_model_file option is deprecated. Use set_extraction_rules_file command instead.
+[INFO RCX-0435] Reading extraction model file /content/OpenROAD-flow-scripts/flow/platforms/sky130hd/rcx_patterns.rules ...
+[INFO RCX-0434] Defined process_corner MinMax0 with ext_model_index 0 (using extRulesFile defaults)
+[INFO RCX-0436] RC segment generation uart_ip_core (max_merge_res 50.0) ...
+[INFO RCX-0040] Final 5763 rc segments
+[INFO RCX-0439] Coupling Cap extraction uart_ip_core ...
+[INFO RCX-0440] Coupling threshhold is 0.1000 fF, coupling capacitance less than 0.1000 fF will be grounded.
+[INFO RCX-0442] 56% of 10631 wires extracted
+[INFO RCX-0442] 100% of 10631 wires extracted
+[INFO RCX-0045] Extract 1397 nets, 7136 rsegs, 7136 caps, 9667 ccs
+[INFO RCX-0443] 1397 nets finished
+===== POST-ROUTING SETUP TIMING =====
+Startpoint: PADDR[6] (input port clocked by PCLK)
+Endpoint: PRDATA[1] (output port clocked by PCLK)
+Path Group: PCLK
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock PCLK (rise edge)
+   0.00    0.00   clock network delay (propagated)
+   2.00    2.00 v input external delay
+   0.00    2.00 v PADDR[6] (in)
+   0.52    2.52 v hold27/X (sky130_fd_sc_hd__dlygate4sd3_1)
+   0.49    3.01 v _0829_/X (sky130_fd_sc_hd__or4_1)
+   0.62    3.63 v hold28/X (sky130_fd_sc_hd__dlygate4sd3_1)
+   0.12    3.74 ^ _0830_/Y (sky130_fd_sc_hd__nor2_1)
+   0.55    4.30 ^ hold29/X (sky130_fd_sc_hd__dlygate4sd3_1)
+   0.21    4.51 ^ _0907_/X (sky130_fd_sc_hd__and3_1)
+   0.11    4.62 v _0910_/Y (sky130_fd_sc_hd__a222oi_1)
+   0.13    4.75 ^ _0911_/Y (sky130_fd_sc_hd__nor2_1)
+   0.00    4.75 ^ PRDATA[1] (out)
+           4.75   data arrival time
+
+  20.00   20.00   clock PCLK (rise edge)
+   0.00   20.00   clock network delay (propagated)
+  -0.20   19.80   clock uncertainty
+   0.00   19.80   clock reconvergence pessimism
+  -2.00   17.80   output external delay
+          17.80   data required time
+---------------------------------------------------------
+          17.80   data required time
+          -4.75   data arrival time
+---------------------------------------------------------
+          13.05   slack (MET)
+
+
+Startpoint: PADDR[6] (input port clocked by PCLK)
+Endpoint: PRDATA[0] (output port clocked by PCLK)
+Path Group: PCLK
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock PCLK (rise edge)
+   0.00    0.00   clock network delay (propagated)
+   2.00    2.00 v input external delay
+   0.00    2.00 v PADDR[6] (in)
+   0.52    2.52 v hold27/X (sky130_fd_sc_hd__dlygate4sd3_1)
+   0.49    3.01 v _0829_/X (sky130_fd_sc_hd__or4_1)
+   0.62    3.63 v hold28/X (sky130_fd_sc_hd__dlygate4sd3_1)
+   0.12    3.74 ^ _0830_/Y (sky130_fd_sc_hd__nor2_1)
+   0.55    4.30 ^ hold29/X (sky130_fd_sc_hd__dlygate4sd3_1)
+   0.21    4.51 ^ _0907_/X (sky130_fd_sc_hd__and3_1)
+   0.11    4.62 v _0908_/Y (sky130_fd_sc_hd__a222oi_1)
+   0.12    4.74 ^ _0909_/Y (sky130_fd_sc_hd__nor2_1)
+   0.00    4.74 ^ PRDATA[0] (out)
+           4.74   data arrival time
+
+  20.00   20.00   clock PCLK (rise edge)
+   0.00   20.00   clock network delay (propagated)
+  -0.20   19.80   clock uncertainty
+   0.00   19.80   clock reconvergence pessimism
+  -2.00   17.80   output external delay
+          17.80   data required time
+---------------------------------------------------------
+          17.80   data required time
+          -4.74   data arrival time
+---------------------------------------------------------
+          13.06   slack (MET)
+
+
+Startpoint: PADDR[6] (input port clocked by PCLK)
+Endpoint: PSLVERR (output port clocked by PCLK)
+Path Group: PCLK
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock PCLK (rise edge)
+   0.00    0.00   clock network delay (propagated)
+   2.00    2.00 v input external delay
+   0.00    2.00 v PADDR[6] (in)
+   0.52    2.52 v hold27/X (sky130_fd_sc_hd__dlygate4sd3_1)
+   0.49    3.01 v _0829_/X (sky130_fd_sc_hd__or4_1)
+   0.61    3.62 ^ _0843_/Y (sky130_fd_sc_hd__nor4b_2)
+   0.13    3.75 v _0844_/Y (sky130_fd_sc_hd__nand2_1)
+   0.28    4.04 v _0845_/X (sky130_fd_sc_hd__a41o_1)
+   0.59    4.63 v hold22/X (sky130_fd_sc_hd__dlygate4sd3_1)
+   0.08    4.70 ^ _0846_/Y (sky130_fd_sc_hd__clkinv_1)
+   0.00    4.70 ^ PSLVERR (out)
+           4.70   data arrival time
+
+  20.00   20.00   clock PCLK (rise edge)
+   0.00   20.00   clock network delay (propagated)
+  -0.20   19.80   clock uncertainty
+   0.00   19.80   clock reconvergence pessimism
+  -2.00   17.80   output external delay
+          17.80   data required time
+---------------------------------------------------------
+          17.80   data required time
+          -4.70   data arrival time
+---------------------------------------------------------
+          13.10   slack (MET)
+
+
+Startpoint: PADDR[1] (input port clocked by PCLK)
+Endpoint: PREADY (output port clocked by PCLK)
+Path Group: PCLK
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock PCLK (rise edge)
+   0.00    0.00   clock network delay (propagated)
+   2.00    2.00 v input external delay
+   0.00    2.00 v PADDR[1] (in)
+   0.55    2.55 v hold45/X (sky130_fd_sc_hd__dlygate4sd3_1)
+   0.27    2.82 v _0828_/X (sky130_fd_sc_hd__lpflow_inputiso1p_1)
+   0.59    3.42 v hold46/X (sky130_fd_sc_hd__dlygate4sd3_1)
+   0.49    3.90 v _0833_/X (sky130_fd_sc_hd__or4_1)
+   0.43    4.33 ^ _0902_/Y (sky130_fd_sc_hd__nor4_1)
+   0.14    4.47 v _0903_/Y (sky130_fd_sc_hd__nand3_1)
+   0.00    4.47 v PREADY (out)
+           4.47   data arrival time
+
+  20.00   20.00   clock PCLK (rise edge)
+   0.00   20.00   clock network delay (propagated)
+  -0.20   19.80   clock uncertainty
+   0.00   19.80   clock reconvergence pessimism
+  -2.00   17.80   output external delay
+          17.80   data required time
+---------------------------------------------------------
+          17.80   data required time
+          -4.47   data arrival time
+---------------------------------------------------------
+          13.33   slack (MET)
+
+
+Startpoint: PWRITE (input port clocked by PCLK)
+Endpoint: PRDATA[3] (output port clocked by PCLK)
+Path Group: PCLK
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock PCLK (rise edge)
+   0.00    0.00   clock network delay (propagated)
+   2.00    2.00 ^ input external delay
+   0.00    2.00 ^ PWRITE (in)
+   0.56    2.56 ^ hold41/X (sky130_fd_sc_hd__dlygate4sd3_1)
+   0.72    3.28 ^ hold9/X (sky130_fd_sc_hd__dlygate4sd3_1)
+   0.15    3.43 v _0821_/Y (sky130_fd_sc_hd__clkinv_1)
+   0.19    3.62 ^ _0905_/Y (sky130_fd_sc_hd__nand3_1)
+   0.64    4.26 ^ hold43/X (sky130_fd_sc_hd__dlygate4sd3_1)
+   0.06    4.32 v _0916_/Y (sky130_fd_sc_hd__nor2_1)
+   0.00    4.32 v PRDATA[3] (out)
+           4.32   data arrival time
+
+  20.00   20.00   clock PCLK (rise edge)
+   0.00   20.00   clock network delay (propagated)
+  -0.20   19.80   clock uncertainty
+   0.00   19.80   clock reconvergence pessimism
+  -2.00   17.80   output external delay
+          17.80   data required time
+---------------------------------------------------------
+          17.80   data required time
+          -4.32   data arrival time
+---------------------------------------------------------
+          13.48   slack (MET)
+
+
+worst slack max 13.0535
+tns max 0.00
+===== POST-ROUTING HOLD TIMING =====
+Startpoint: PADDR[2] (input port clocked by PCLK)
+Endpoint: PRDATA[2] (output port clocked by PCLK)
+Path Group: PCLK
+Path Type: min
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock PCLK (rise edge)
+   0.00    0.00   clock network delay (propagated)
+   0.00    0.00 ^ input external delay
+   0.00    0.00 ^ PADDR[2] (in)
+   0.06    0.06 v _0843_/Y (sky130_fd_sc_hd__nor4b_2)
+   0.22    0.29 ^ _0913_/Y (sky130_fd_sc_hd__a32oi_1)
+   0.06    0.35 v _0914_/Y (sky130_fd_sc_hd__nor2_1)
+   0.00    0.35 v PRDATA[2] (out)
+           0.35   data arrival time
+
+   0.00    0.00   clock PCLK (rise edge)
+   0.00    0.00   clock network delay (propagated)
+   0.20    0.20   clock uncertainty
+   0.00    0.20   clock reconvergence pessimism
+   0.00    0.20   output external delay
+           0.20   data required time
+---------------------------------------------------------
+           0.20   data required time
+          -0.35   data arrival time
+---------------------------------------------------------
+           0.15   slack (MET)
+
+
+Startpoint: PWDATA[5] (input port clocked by PCLK)
+Endpoint: _1758_ (rising edge-triggered flip-flop clocked by PCLK)
+Path Group: PCLK
+Path Type: min
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock PCLK (rise edge)
+   0.00    0.00   clock network delay (propagated)
+   0.00    0.00 ^ input external delay
+   0.00    0.00 ^ PWDATA[5] (in)
+   0.85    0.85 ^ hold7/X (sky130_fd_sc_hd__dlygate4sd3_1)
+   0.21    1.06 ^ _1063_/X (sky130_fd_sc_hd__mux2_1)
+   0.00    1.06 ^ _1758_/D (sky130_fd_sc_hd__dfxtp_1)
+           1.06   data arrival time
+
+   0.00    0.00   clock PCLK (rise edge)
+   0.71    0.71   clock network delay (propagated)
+   0.20    0.91   clock uncertainty
+   0.00    0.91   clock reconvergence pessimism
+           0.91 ^ _1758_/CLK (sky130_fd_sc_hd__dfxtp_1)
+  -0.03    0.89   library hold time
+           0.89   data required time
+---------------------------------------------------------
+           0.89   data required time
+          -1.06   data arrival time
+---------------------------------------------------------
+           0.17   slack (MET)
+
+
+Startpoint: PWDATA[5] (input port clocked by PCLK)
+Endpoint: _2020_ (rising edge-triggered flip-flop clocked by PCLK)
+Path Group: PCLK
+Path Type: min
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock PCLK (rise edge)
+   0.00    0.00   clock network delay (propagated)
+   0.00    0.00 ^ input external delay
+   0.00    0.00 ^ PWDATA[5] (in)
+   0.85    0.85 ^ hold7/X (sky130_fd_sc_hd__dlygate4sd3_1)
+   0.21    1.06 ^ _1642_/X (sky130_fd_sc_hd__mux2_1)
+   0.00    1.06 ^ _2020_/D (sky130_fd_sc_hd__dfxtp_1)
+           1.06   data arrival time
+
+   0.00    0.00   clock PCLK (rise edge)
+   0.71    0.71   clock network delay (propagated)
+   0.20    0.91   clock uncertainty
+   0.00    0.91   clock reconvergence pessimism
+           0.91 ^ _2020_/CLK (sky130_fd_sc_hd__dfxtp_1)
+  -0.03    0.88   library hold time
+           0.88   data required time
+---------------------------------------------------------
+           0.88   data required time
+          -1.06   data arrival time
+---------------------------------------------------------
+           0.18   slack (MET)
+
+
+Startpoint: PWDATA[5] (input port clocked by PCLK)
+Endpoint: _1659_ (rising edge-triggered flip-flop clocked by PCLK)
+Path Group: PCLK
+Path Type: min
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock PCLK (rise edge)
+   0.00    0.00   clock network delay (propagated)
+   0.00    0.00 ^ input external delay
+   0.00    0.00 ^ PWDATA[5] (in)
+   0.85    0.85 ^ hold7/X (sky130_fd_sc_hd__dlygate4sd3_1)
+   0.21    1.06 ^ _0949_/X (sky130_fd_sc_hd__mux2_1)
+   0.00    1.06 ^ _1659_/D (sky130_fd_sc_hd__dfxtp_1)
+           1.06   data arrival time
+
+   0.00    0.00   clock PCLK (rise edge)
+   0.71    0.71   clock network delay (propagated)
+   0.20    0.91   clock uncertainty
+   0.00    0.91   clock reconvergence pessimism
+           0.91 ^ _1659_/CLK (sky130_fd_sc_hd__dfxtp_1)
+  -0.03    0.88   library hold time
+           0.88   data required time
+---------------------------------------------------------
+           0.88   data required time
+          -1.06   data arrival time
+---------------------------------------------------------
+           0.18   slack (MET)
+
+
+Startpoint: PWDATA[5] (input port clocked by PCLK)
+Endpoint: _1734_ (rising edge-triggered flip-flop clocked by PCLK)
+Path Group: PCLK
+Path Type: min
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock PCLK (rise edge)
+   0.00    0.00   clock network delay (propagated)
+   0.00    0.00 ^ input external delay
+   0.00    0.00 ^ PWDATA[5] (in)
+   0.85    0.85 ^ hold7/X (sky130_fd_sc_hd__dlygate4sd3_1)
+   0.21    1.06 ^ _1035_/X (sky130_fd_sc_hd__mux2_1)
+   0.00    1.06 ^ _1734_/D (sky130_fd_sc_hd__dfxtp_1)
+           1.06   data arrival time
+
+   0.00    0.00   clock PCLK (rise edge)
+   0.71    0.71   clock network delay (propagated)
+   0.20    0.91   clock uncertainty
+   0.00    0.91   clock reconvergence pessimism
+           0.91 ^ _1734_/CLK (sky130_fd_sc_hd__dfxtp_1)
+  -0.03    0.88   library hold time
+           0.88   data required time
+---------------------------------------------------------
+           0.88   data required time
+          -1.06   data arrival time
+---------------------------------------------------------
+           0.18   slack (MET)
+
+
+worst slack min 0.1456
+tns min 0.00
+===== ELECTRICAL CONSTRAINT CHECK =====
+===== POST-ROUTING STA COMPLETED =====

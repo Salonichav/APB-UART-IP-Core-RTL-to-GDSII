@@ -1,0 +1,2025 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.33 (git sha1 2584903a060)
+
+
+-- Executing script file `/content/synthesis.ys' --
+
+1. Executing Verilog-2005 frontend: /content/design.sv
+Parsing SystemVerilog input from `/content/design.sv' to AST representation.
+Generating RTLIL representation for module `\uart_tx'.
+Generating RTLIL representation for module `\uart_rx'.
+Generating RTLIL representation for module `\sync_fifo'.
+Generating RTLIL representation for module `\apb_uart'.
+Generating RTLIL representation for module `\uart_ip_core'.
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \uart_ip_core
+Used module:     \uart_rx
+Used module:     \uart_tx
+Used module:     \sync_fifo
+Used module:     \apb_uart
+Parameter \CLKS_PER_BIT = 5208
+
+2.2. Executing AST frontend in derive mode using pre-parsed AST for module `\uart_rx'.
+Parameter \CLKS_PER_BIT = 5208
+Generating RTLIL representation for module `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000'.
+Parameter \CLKS_PER_BIT = 5208
+
+2.3. Executing AST frontend in derive mode using pre-parsed AST for module `\uart_tx'.
+Parameter \CLKS_PER_BIT = 5208
+Generating RTLIL representation for module `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000001010001011000'.
+Parameter \DATA_WIDTH = 8
+Parameter \DEPTH = 16
+
+2.4. Executing AST frontend in derive mode using pre-parsed AST for module `\sync_fifo'.
+Parameter \DATA_WIDTH = 8
+Parameter \DEPTH = 16
+Generating RTLIL representation for module `$paramod$9b7a6de76a656f235265b36ced3b9a85d704f591\sync_fifo'.
+Parameter \DATA_WIDTH = 8
+Parameter \DEPTH = 16
+Found cached RTLIL representation for module `$paramod$9b7a6de76a656f235265b36ced3b9a85d704f591\sync_fifo'.
+
+2.5. Analyzing design hierarchy..
+Top module:  \uart_ip_core
+Used module:     $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000
+Used module:     $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000001010001011000
+Used module:     $paramod$9b7a6de76a656f235265b36ced3b9a85d704f591\sync_fifo
+Used module:     \apb_uart
+
+2.6. Analyzing design hierarchy..
+Top module:  \uart_ip_core
+Used module:     $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000
+Used module:     $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000001010001011000
+Used module:     $paramod$9b7a6de76a656f235265b36ced3b9a85d704f591\sync_fifo
+Used module:     \apb_uart
+Removing unused module `\sync_fifo'.
+Removing unused module `\uart_rx'.
+Removing unused module `\uart_tx'.
+Removed 3 unused modules.
+
+3. Executing SYNTH pass.
+
+3.1. Executing HIERARCHY pass (managing design hierarchy).
+
+3.1.1. Analyzing design hierarchy..
+Top module:  \uart_ip_core
+Used module:     $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000
+Used module:     $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000001010001011000
+Used module:     $paramod$9b7a6de76a656f235265b36ced3b9a85d704f591\sync_fifo
+Used module:     \apb_uart
+
+3.1.2. Analyzing design hierarchy..
+Top module:  \uart_ip_core
+Used module:     $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000
+Used module:     $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000001010001011000
+Used module:     $paramod$9b7a6de76a656f235265b36ced3b9a85d704f591\sync_fifo
+Used module:     \apb_uart
+Removed 0 unused modules.
+
+3.2. Executing PROC pass (convert processes to netlists).
+
+3.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 2 switch rules as full_case in process $proc$/content/design.sv:802$123 in module uart_ip_core.
+Marked 8 switch rules as full_case in process $proc$/content/design.sv:497$109 in module apb_uart.
+Marked 2 switch rules as full_case in process $proc$/content/design.sv:468$99 in module apb_uart.
+Marked 5 switch rules as full_case in process $proc$/content/design.sv:336$184 in module $paramod$9b7a6de76a656f235265b36ced3b9a85d704f591\sync_fifo.
+Removed 1 dead cases from process $proc$/content/design.sv:30$166 in module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000001010001011000.
+Marked 6 switch rules as full_case in process $proc$/content/design.sv:30$166 in module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000001010001011000.
+Removed 1 dead cases from process $proc$/content/design.sv:180$129 in module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000.
+Marked 8 switch rules as full_case in process $proc$/content/design.sv:180$129 in module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000.
+Marked 1 switch rules as full_case in process $proc$/content/design.sv:162$127 in module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000.
+Removed a total of 2 dead cases.
+
+3.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 11 redundant assignments.
+Promoted 11 assignments to connections.
+
+3.2.4. Executing PROC_INIT pass (extract init attributes).
+
+3.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~39 debug messages>
+
+3.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\uart_ip_core.$proc$/content/design.sv:802$123'.
+     1/2: $0\tx_start[0:0]
+     2/2: $0\tx_state[1:0]
+Creating decoders for process `\apb_uart.$proc$/content/design.sv:497$109'.
+     1/18: $6\PRDATA[31:0]
+     2/18: $7\PSLVERR[0:0]
+     3/18: $5\PRDATA[31:0]
+     4/18: $6\PSLVERR[0:0]
+     5/18: $5\PREADY[0:0]
+     6/18: $4\PRDATA[31:0]
+     7/18: $5\PSLVERR[0:0]
+     8/18: $4\PREADY[0:0]
+     9/18: $4\PSLVERR[0:0]
+    10/18: $3\PREADY[0:0]
+    11/18: $3\PRDATA[31:0]
+    12/18: $3\PSLVERR[0:0]
+    13/18: $2\PSLVERR[0:0]
+    14/18: $2\PREADY[0:0]
+    15/18: $2\PRDATA[31:0]
+    16/18: $1\PSLVERR[0:0]
+    17/18: $1\PREADY[0:0]
+    18/18: $1\PRDATA[31:0]
+Creating decoders for process `\apb_uart.$proc$/content/design.sv:468$99'.
+     1/2: $0\rx_pending[0:0]
+     2/2: $0\control_reg[1:0]
+Creating decoders for process `$paramod$9b7a6de76a656f235265b36ced3b9a85d704f591\sync_fifo.$proc$/content/design.sv:336$184'.
+     1/12: $2$memwr$\mem$/content/design.sv:356$176_EN[7:0]$197
+     2/12: $2$memwr$\mem$/content/design.sv:356$176_DATA[7:0]$196
+     3/12: $2$memwr$\mem$/content/design.sv:356$176_ADDR[3:0]$195
+     4/12: $0\underflow[0:0]
+     5/12: $0\overflow[0:0]
+     6/12: $0\count[4:0]
+     7/12: $1$memwr$\mem$/content/design.sv:356$176_EN[7:0]$190
+     8/12: $1$memwr$\mem$/content/design.sv:356$176_DATA[7:0]$189
+     9/12: $1$memwr$\mem$/content/design.sv:356$176_ADDR[3:0]$188
+    10/12: $0\rd_ptr[3:0]
+    11/12: $0\wr_ptr[3:0]
+    12/12: $0\data_out[7:0]
+Creating decoders for process `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000001010001011000.$proc$/content/design.sv:30$166'.
+     1/7: $0\clk_count[12:0]
+     2/7: $0\tx_done[0:0]
+     3/7: $0\shift_reg[7:0]
+     4/7: $0\bit_index[2:0]
+     5/7: $0\state[1:0]
+     6/7: $0\tx_busy[0:0]
+     7/7: $0\tx[0:0]
+Creating decoders for process `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000.$proc$/content/design.sv:180$129'.
+     1/19: $3$lookahead\shift_reg$128[7:0]$150
+     2/19: $3$bitselwrite$data$/content/design.sv:243$125[7:0]$148
+     3/19: $3$bitselwrite$mask$/content/design.sv:243$124[7:0]$147
+     4/19: $3$bitselwrite$sel$/content/design.sv:243$126[2:0]$149
+     5/19: $2$lookahead\shift_reg$128[7:0]$141
+     6/19: $2$bitselwrite$sel$/content/design.sv:243$126[2:0]$140
+     7/19: $2$bitselwrite$data$/content/design.sv:243$125[7:0]$139
+     8/19: $2$bitselwrite$mask$/content/design.sv:243$124[7:0]$138
+     9/19: $0\framing_error[0:0]
+    10/19: $0\rx_valid[0:0]
+    11/19: $1$lookahead\shift_reg$128[7:0]$137
+    12/19: $0\clk_count[12:0]
+    13/19: $1$bitselwrite$sel$/content/design.sv:243$126[2:0]$136
+    14/19: $1$bitselwrite$data$/content/design.sv:243$125[7:0]$135
+    15/19: $1$bitselwrite$mask$/content/design.sv:243$124[7:0]$134
+    16/19: $0\rx_busy[0:0]
+    17/19: $0\rx_data[7:0]
+    18/19: $0\bit_index[2:0]
+    19/19: $0\state[1:0]
+Creating decoders for process `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000.$proc$/content/design.sv:162$127'.
+     1/2: $0\rx_sync2[0:0]
+     2/2: $0\rx_sync1[0:0]
+
+3.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\apb_uart.\PRDATA' from process `\apb_uart.$proc$/content/design.sv:497$109'.
+No latch inferred for signal `\apb_uart.\PREADY' from process `\apb_uart.$proc$/content/design.sv:497$109'.
+No latch inferred for signal `\apb_uart.\PSLVERR' from process `\apb_uart.$proc$/content/design.sv:497$109'.
+
+3.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\uart_ip_core.\tx_start' using process `\uart_ip_core.$proc$/content/design.sv:802$123'.
+  created $dff cell `$procdff$780' with positive edge clock.
+Creating register for signal `\uart_ip_core.\tx_state' using process `\uart_ip_core.$proc$/content/design.sv:802$123'.
+  created $dff cell `$procdff$781' with positive edge clock.
+Creating register for signal `\apb_uart.\control_reg' using process `\apb_uart.$proc$/content/design.sv:468$99'.
+  created $dff cell `$procdff$782' with positive edge clock.
+Creating register for signal `\apb_uart.\rx_pending' using process `\apb_uart.$proc$/content/design.sv:468$99'.
+  created $dff cell `$procdff$783' with positive edge clock.
+Creating register for signal `$paramod$9b7a6de76a656f235265b36ced3b9a85d704f591\sync_fifo.\data_out' using process `$paramod$9b7a6de76a656f235265b36ced3b9a85d704f591\sync_fifo.$proc$/content/design.sv:336$184'.
+  created $dff cell `$procdff$784' with positive edge clock.
+Creating register for signal `$paramod$9b7a6de76a656f235265b36ced3b9a85d704f591\sync_fifo.\overflow' using process `$paramod$9b7a6de76a656f235265b36ced3b9a85d704f591\sync_fifo.$proc$/content/design.sv:336$184'.
+  created $dff cell `$procdff$785' with positive edge clock.
+Creating register for signal `$paramod$9b7a6de76a656f235265b36ced3b9a85d704f591\sync_fifo.\underflow' using process `$paramod$9b7a6de76a656f235265b36ced3b9a85d704f591\sync_fifo.$proc$/content/design.sv:336$184'.
+  created $dff cell `$procdff$786' with positive edge clock.
+Creating register for signal `$paramod$9b7a6de76a656f235265b36ced3b9a85d704f591\sync_fifo.\count' using process `$paramod$9b7a6de76a656f235265b36ced3b9a85d704f591\sync_fifo.$proc$/content/design.sv:336$184'.
+  created $dff cell `$procdff$787' with positive edge clock.
+Creating register for signal `$paramod$9b7a6de76a656f235265b36ced3b9a85d704f591\sync_fifo.\wr_ptr' using process `$paramod$9b7a6de76a656f235265b36ced3b9a85d704f591\sync_fifo.$proc$/content/design.sv:336$184'.
+  created $dff cell `$procdff$788' with positive edge clock.
+Creating register for signal `$paramod$9b7a6de76a656f235265b36ced3b9a85d704f591\sync_fifo.\rd_ptr' using process `$paramod$9b7a6de76a656f235265b36ced3b9a85d704f591\sync_fifo.$proc$/content/design.sv:336$184'.
+  created $dff cell `$procdff$789' with positive edge clock.
+Creating register for signal `$paramod$9b7a6de76a656f235265b36ced3b9a85d704f591\sync_fifo.$memwr$\mem$/content/design.sv:356$176_ADDR' using process `$paramod$9b7a6de76a656f235265b36ced3b9a85d704f591\sync_fifo.$proc$/content/design.sv:336$184'.
+  created $dff cell `$procdff$790' with positive edge clock.
+Creating register for signal `$paramod$9b7a6de76a656f235265b36ced3b9a85d704f591\sync_fifo.$memwr$\mem$/content/design.sv:356$176_DATA' using process `$paramod$9b7a6de76a656f235265b36ced3b9a85d704f591\sync_fifo.$proc$/content/design.sv:336$184'.
+  created $dff cell `$procdff$791' with positive edge clock.
+Creating register for signal `$paramod$9b7a6de76a656f235265b36ced3b9a85d704f591\sync_fifo.$memwr$\mem$/content/design.sv:356$176_EN' using process `$paramod$9b7a6de76a656f235265b36ced3b9a85d704f591\sync_fifo.$proc$/content/design.sv:336$184'.
+  created $dff cell `$procdff$792' with positive edge clock.
+Creating register for signal `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000001010001011000.\tx' using process `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000001010001011000.$proc$/content/design.sv:30$166'.
+  created $dff cell `$procdff$793' with positive edge clock.
+Creating register for signal `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000001010001011000.\tx_busy' using process `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000001010001011000.$proc$/content/design.sv:30$166'.
+  created $dff cell `$procdff$794' with positive edge clock.
+Creating register for signal `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000001010001011000.\tx_done' using process `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000001010001011000.$proc$/content/design.sv:30$166'.
+  created $dff cell `$procdff$795' with positive edge clock.
+Creating register for signal `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000001010001011000.\state' using process `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000001010001011000.$proc$/content/design.sv:30$166'.
+  created $dff cell `$procdff$796' with positive edge clock.
+Creating register for signal `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000001010001011000.\clk_count' using process `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000001010001011000.$proc$/content/design.sv:30$166'.
+  created $dff cell `$procdff$797' with positive edge clock.
+Creating register for signal `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000001010001011000.\bit_index' using process `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000001010001011000.$proc$/content/design.sv:30$166'.
+  created $dff cell `$procdff$798' with positive edge clock.
+Creating register for signal `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000001010001011000.\shift_reg' using process `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000001010001011000.$proc$/content/design.sv:30$166'.
+  created $dff cell `$procdff$799' with positive edge clock.
+Creating register for signal `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000.\state' using process `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000.$proc$/content/design.sv:180$129'.
+  created $dff cell `$procdff$800' with positive edge clock.
+Creating register for signal `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000.\clk_count' using process `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000.$proc$/content/design.sv:180$129'.
+  created $dff cell `$procdff$801' with positive edge clock.
+Creating register for signal `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000.\bit_index' using process `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000.$proc$/content/design.sv:180$129'.
+  created $dff cell `$procdff$802' with positive edge clock.
+Creating register for signal `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000.\shift_reg' using process `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000.$proc$/content/design.sv:180$129'.
+  created $dff cell `$procdff$803' with positive edge clock.
+Creating register for signal `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000.\rx_data' using process `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000.$proc$/content/design.sv:180$129'.
+  created $dff cell `$procdff$804' with positive edge clock.
+Creating register for signal `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000.\rx_valid' using process `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000.$proc$/content/design.sv:180$129'.
+  created $dff cell `$procdff$805' with positive edge clock.
+Creating register for signal `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000.\rx_busy' using process `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000.$proc$/content/design.sv:180$129'.
+  created $dff cell `$procdff$806' with positive edge clock.
+Creating register for signal `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000.\framing_error' using process `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000.$proc$/content/design.sv:180$129'.
+  created $dff cell `$procdff$807' with positive edge clock.
+Creating register for signal `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000.$bitselwrite$mask$/content/design.sv:243$124' using process `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000.$proc$/content/design.sv:180$129'.
+  created $dff cell `$procdff$808' with positive edge clock.
+Creating register for signal `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000.$bitselwrite$data$/content/design.sv:243$125' using process `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000.$proc$/content/design.sv:180$129'.
+  created $dff cell `$procdff$809' with positive edge clock.
+Creating register for signal `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000.$bitselwrite$sel$/content/design.sv:243$126' using process `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000.$proc$/content/design.sv:180$129'.
+  created $dff cell `$procdff$810' with positive edge clock.
+Creating register for signal `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000.$lookahead\shift_reg$128' using process `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000.$proc$/content/design.sv:180$129'.
+  created $dff cell `$procdff$811' with positive edge clock.
+Creating register for signal `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000.\rx_sync1' using process `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000.$proc$/content/design.sv:162$127'.
+  created $dff cell `$procdff$812' with positive edge clock.
+Creating register for signal `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000.\rx_sync2' using process `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000.$proc$/content/design.sv:162$127'.
+  created $dff cell `$procdff$813' with positive edge clock.
+
+3.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 4 empty switches in `\uart_ip_core.$proc$/content/design.sv:802$123'.
+Removing empty process `uart_ip_core.$proc$/content/design.sv:802$123'.
+Found and cleaned up 8 empty switches in `\apb_uart.$proc$/content/design.sv:497$109'.
+Removing empty process `apb_uart.$proc$/content/design.sv:497$109'.
+Found and cleaned up 4 empty switches in `\apb_uart.$proc$/content/design.sv:468$99'.
+Removing empty process `apb_uart.$proc$/content/design.sv:468$99'.
+Found and cleaned up 6 empty switches in `$paramod$9b7a6de76a656f235265b36ced3b9a85d704f591\sync_fifo.$proc$/content/design.sv:336$184'.
+Removing empty process `$paramod$9b7a6de76a656f235265b36ced3b9a85d704f591\sync_fifo.$proc$/content/design.sv:336$184'.
+Found and cleaned up 7 empty switches in `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000001010001011000.$proc$/content/design.sv:30$166'.
+Removing empty process `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000001010001011000.$proc$/content/design.sv:30$166'.
+Found and cleaned up 9 empty switches in `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000.$proc$/content/design.sv:180$129'.
+Removing empty process `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000.$proc$/content/design.sv:180$129'.
+Found and cleaned up 1 empty switch in `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000.$proc$/content/design.sv:162$127'.
+Removing empty process `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000.$proc$/content/design.sv:162$127'.
+Cleaned up 39 empty switches.
+
+3.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_ip_core.
+<suppressed ~4 debug messages>
+Optimizing module apb_uart.
+<suppressed ~6 debug messages>
+Optimizing module $paramod$9b7a6de76a656f235265b36ced3b9a85d704f591\sync_fifo.
+<suppressed ~1 debug messages>
+Optimizing module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000001010001011000.
+<suppressed ~7 debug messages>
+Optimizing module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000.
+<suppressed ~13 debug messages>
+
+3.3. Executing FLATTEN pass (flatten design).
+Deleting now unused module apb_uart.
+Deleting now unused module $paramod$9b7a6de76a656f235265b36ced3b9a85d704f591\sync_fifo.
+Deleting now unused module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000001010001011000.
+Deleting now unused module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000.
+<suppressed ~5 debug messages>
+
+3.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_ip_core.
+<suppressed ~54 debug messages>
+
+3.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_ip_core..
+Removed 60 unused cells and 335 unused wires.
+<suppressed ~74 debug messages>
+
+3.6. Executing CHECK pass (checking for obvious problems).
+Checking module uart_ip_core...
+Found and reported 0 problems.
+
+3.7. Executing OPT pass (performing simple optimizations).
+
+3.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_ip_core.
+
+3.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_ip_core'.
+<suppressed ~195 debug messages>
+Removed a total of 65 cells.
+
+3.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \uart_ip_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $flatten\apb_interface.$procmux$323.
+    dead port 2/2 on $mux $flatten\apb_interface.$procmux$325.
+    dead port 2/2 on $mux $flatten\apb_interface.$procmux$327.
+    dead port 2/2 on $mux $flatten\apb_interface.$procmux$336.
+    dead port 2/2 on $mux $flatten\apb_interface.$procmux$338.
+    dead port 2/2 on $mux $flatten\apb_interface.$procmux$347.
+    dead port 2/2 on $mux $flatten\apb_interface.$procmux$349.
+    dead port 2/2 on $mux $flatten\apb_interface.$procmux$358.
+    dead port 2/2 on $mux $flatten\apb_interface.$procmux$360.
+    dead port 2/2 on $mux $flatten\apb_interface.$procmux$370.
+    dead port 2/2 on $mux $flatten\apb_interface.$procmux$372.
+    dead port 2/2 on $mux $flatten\apb_interface.$procmux$381.
+    dead port 2/2 on $mux $flatten\apb_interface.$procmux$389.
+    dead port 2/2 on $mux $flatten\apb_interface.$procmux$397.
+    dead port 2/2 on $mux $flatten\receiver.$procmux$592.
+    dead port 2/2 on $mux $flatten\receiver.$procmux$595.
+    dead port 2/2 on $mux $flatten\receiver.$procmux$630.
+    dead port 2/2 on $mux $flatten\apb_interface.$procmux$229.
+    dead port 2/2 on $mux $flatten\apb_interface.$procmux$231.
+    dead port 2/2 on $mux $flatten\apb_interface.$procmux$239.
+    dead port 2/2 on $mux $flatten\apb_interface.$procmux$241.
+    dead port 2/2 on $mux $flatten\apb_interface.$procmux$249.
+    dead port 2/2 on $mux $flatten\apb_interface.$procmux$251.
+    dead port 1/2 on $mux $flatten\apb_interface.$procmux$261.
+    dead port 2/2 on $mux $flatten\rx_fifo.$procmux$425.
+    dead port 2/2 on $mux $flatten\rx_fifo.$procmux$431.
+    dead port 2/2 on $mux $flatten\rx_fifo.$procmux$437.
+    dead port 1/2 on $mux $flatten\apb_interface.$procmux$264.
+    dead port 2/2 on $mux $flatten\apb_interface.$procmux$266.
+    dead port 2/2 on $mux $flatten\apb_interface.$procmux$268.
+    dead port 1/2 on $mux $flatten\apb_interface.$procmux$278.
+    dead port 1/2 on $mux $flatten\apb_interface.$procmux$281.
+    dead port 2/2 on $mux $flatten\apb_interface.$procmux$283.
+    dead port 2/2 on $mux $flatten\apb_interface.$procmux$285.
+    dead port 1/2 on $mux $flatten\apb_interface.$procmux$295.
+    dead port 2/2 on $mux $flatten\apb_interface.$procmux$297.
+    dead port 2/2 on $mux $flatten\apb_interface.$procmux$299.
+    dead port 1/2 on $mux $flatten\apb_interface.$procmux$309.
+    dead port 2/2 on $mux $flatten\apb_interface.$procmux$311.
+    dead port 2/2 on $mux $flatten\tx_fifo.$procmux$425.
+    dead port 2/2 on $mux $flatten\tx_fifo.$procmux$431.
+    dead port 2/2 on $mux $flatten\tx_fifo.$procmux$437.
+    dead port 2/2 on $mux $flatten\apb_interface.$procmux$313.
+Removed 43 multiplexer ports.
+<suppressed ~39 debug messages>
+
+3.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \uart_ip_core.
+    New ctrl vector for $pmux cell $flatten\receiver.$procmux$624: { $flatten\receiver.$procmux$593_CMP $auto$opt_reduce.cc:134:opt_pmux$816 }
+    Consolidated identical input bits for $mux cell $flatten\rx_fifo.$procmux$422:
+      Old ports: A=8'00000000, B=8'11111111, Y=$flatten\rx_fifo.$procmux$422_Y
+      New ports: A=1'0, B=1'1, Y=$flatten\rx_fifo.$procmux$422_Y [0]
+      New connections: $flatten\rx_fifo.$procmux$422_Y [7:1] = { $flatten\rx_fifo.$procmux$422_Y [0] $flatten\rx_fifo.$procmux$422_Y [0] $flatten\rx_fifo.$procmux$422_Y [0] $flatten\rx_fifo.$procmux$422_Y [0] $flatten\rx_fifo.$procmux$422_Y [0] $flatten\rx_fifo.$procmux$422_Y [0] $flatten\rx_fifo.$procmux$422_Y [0] }
+    Consolidated identical input bits for $mux cell $flatten\tx_fifo.$procmux$422:
+      Old ports: A=8'00000000, B=8'11111111, Y=$flatten\tx_fifo.$procmux$422_Y
+      New ports: A=1'0, B=1'1, Y=$flatten\tx_fifo.$procmux$422_Y [0]
+      New connections: $flatten\tx_fifo.$procmux$422_Y [7:1] = { $flatten\tx_fifo.$procmux$422_Y [0] $flatten\tx_fifo.$procmux$422_Y [0] $flatten\tx_fifo.$procmux$422_Y [0] $flatten\tx_fifo.$procmux$422_Y [0] $flatten\tx_fifo.$procmux$422_Y [0] $flatten\tx_fifo.$procmux$422_Y [0] $flatten\tx_fifo.$procmux$422_Y [0] }
+  Optimizing cells in module \uart_ip_core.
+    Consolidated identical input bits for $mux cell $flatten\rx_fifo.$procmux$453:
+      Old ports: A=8'00000000, B=$flatten\rx_fifo.$2$memwr$\mem$/content/design.sv:356$176_EN[7:0]$197, Y=$flatten\rx_fifo.$0$memwr$\mem$/content/design.sv:356$176_EN[7:0]$187
+      New ports: A=1'0, B=$flatten\rx_fifo.$procmux$422_Y [0], Y=$flatten\rx_fifo.$0$memwr$\mem$/content/design.sv:356$176_EN[7:0]$187 [0]
+      New connections: $flatten\rx_fifo.$0$memwr$\mem$/content/design.sv:356$176_EN[7:0]$187 [7:1] = { $flatten\rx_fifo.$0$memwr$\mem$/content/design.sv:356$176_EN[7:0]$187 [0] $flatten\rx_fifo.$0$memwr$\mem$/content/design.sv:356$176_EN[7:0]$187 [0] $flatten\rx_fifo.$0$memwr$\mem$/content/design.sv:356$176_EN[7:0]$187 [0] $flatten\rx_fifo.$0$memwr$\mem$/content/design.sv:356$176_EN[7:0]$187 [0] $flatten\rx_fifo.$0$memwr$\mem$/content/design.sv:356$176_EN[7:0]$187 [0] $flatten\rx_fifo.$0$memwr$\mem$/content/design.sv:356$176_EN[7:0]$187 [0] $flatten\rx_fifo.$0$memwr$\mem$/content/design.sv:356$176_EN[7:0]$187 [0] }
+    Consolidated identical input bits for $mux cell $flatten\tx_fifo.$procmux$453:
+      Old ports: A=8'00000000, B=$flatten\tx_fifo.$2$memwr$\mem$/content/design.sv:356$176_EN[7:0]$197, Y=$flatten\tx_fifo.$0$memwr$\mem$/content/design.sv:356$176_EN[7:0]$187
+      New ports: A=1'0, B=$flatten\tx_fifo.$procmux$422_Y [0], Y=$flatten\tx_fifo.$0$memwr$\mem$/content/design.sv:356$176_EN[7:0]$187 [0]
+      New connections: $flatten\tx_fifo.$0$memwr$\mem$/content/design.sv:356$176_EN[7:0]$187 [7:1] = { $flatten\tx_fifo.$0$memwr$\mem$/content/design.sv:356$176_EN[7:0]$187 [0] $flatten\tx_fifo.$0$memwr$\mem$/content/design.sv:356$176_EN[7:0]$187 [0] $flatten\tx_fifo.$0$memwr$\mem$/content/design.sv:356$176_EN[7:0]$187 [0] $flatten\tx_fifo.$0$memwr$\mem$/content/design.sv:356$176_EN[7:0]$187 [0] $flatten\tx_fifo.$0$memwr$\mem$/content/design.sv:356$176_EN[7:0]$187 [0] $flatten\tx_fifo.$0$memwr$\mem$/content/design.sv:356$176_EN[7:0]$187 [0] $flatten\tx_fifo.$0$memwr$\mem$/content/design.sv:356$176_EN[7:0]$187 [0] }
+  Optimizing cells in module \uart_ip_core.
+Performed a total of 5 changes.
+
+3.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_ip_core'.
+<suppressed ~15 debug messages>
+Removed a total of 5 cells.
+
+3.7.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_ip_core..
+Removed 0 unused cells and 113 unused wires.
+<suppressed ~1 debug messages>
+
+3.7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_ip_core.
+
+3.7.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.7.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \uart_ip_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~41 debug messages>
+
+3.7.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \uart_ip_core.
+    New ctrl vector for $pmux cell $flatten\receiver.$procmux$684: { $flatten\receiver.$procmux$628_CMP $flatten\receiver.$procmux$627_CMP $auto$opt_reduce.cc:134:opt_pmux$818 }
+    New ctrl vector for $pmux cell $flatten\transmitter.$procmux$486: { $flatten\transmitter.$procmux$496_CMP $auto$opt_reduce.cc:134:opt_pmux$820 }
+  Optimizing cells in module \uart_ip_core.
+Performed a total of 2 changes.
+
+3.7.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_ip_core'.
+Removed a total of 0 cells.
+
+3.7.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.7.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_ip_core..
+
+3.7.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_ip_core.
+
+3.7.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.7.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \uart_ip_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~41 debug messages>
+
+3.7.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \uart_ip_core.
+Performed a total of 0 changes.
+
+3.7.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_ip_core'.
+Removed a total of 0 cells.
+
+3.7.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.7.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_ip_core..
+
+3.7.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_ip_core.
+
+3.7.23. Finished OPT passes. (There is nothing left to do.)
+
+3.8. Executing FSM pass (extract and optimize FSM).
+
+3.8.1. Executing FSM_DETECT pass (finding FSMs in design).
+Found FSM state register uart_ip_core.receiver.state.
+Found FSM state register uart_ip_core.transmitter.state.
+Found FSM state register uart_ip_core.tx_state.
+
+3.8.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+Extracting FSM `\receiver.state' from module `\uart_ip_core'.
+  found $dff cell for state register: $flatten\receiver.$procdff$800
+  root of input selection tree: $flatten\receiver.$0\state[1:0]
+  found reset state: 2'00 (guessed from mux tree)
+  found ctrl input: \PRESETn
+  found state code: 2'00
+  found ctrl input: $flatten\receiver.$procmux$625_CMP
+  found ctrl input: $flatten\receiver.$procmux$593_CMP
+  found ctrl input: $flatten\receiver.$procmux$627_CMP
+  found ctrl input: $flatten\receiver.$procmux$628_CMP
+  found ctrl input: $flatten\receiver.$eq$/content/design.sv:240$146_Y
+  found ctrl input: $flatten\receiver.$eq$/content/design.sv:245$161_Y
+  found state code: 2'11
+  found ctrl input: $flatten\receiver.$eq$/content/design.sv:218$143_Y
+  found ctrl input: \receiver.rx_sync2
+  found state code: 2'10
+  found state code: 2'01
+  found ctrl output: $flatten\receiver.$procmux$628_CMP
+  found ctrl output: $flatten\receiver.$procmux$627_CMP
+  found ctrl output: $flatten\receiver.$procmux$625_CMP
+  found ctrl output: $flatten\receiver.$procmux$593_CMP
+  ctrl inputs: { \receiver.rx_sync2 $flatten\receiver.$eq$/content/design.sv:218$143_Y $flatten\receiver.$eq$/content/design.sv:240$146_Y $flatten\receiver.$eq$/content/design.sv:245$161_Y \PRESETn }
+  ctrl outputs: { $flatten\receiver.$0\state[1:0] $flatten\receiver.$procmux$593_CMP $flatten\receiver.$procmux$625_CMP $flatten\receiver.$procmux$627_CMP $flatten\receiver.$procmux$628_CMP }
+  transition:       2'00 5'----0 ->       2'00 6'000001
+  transition:       2'00 5'0---1 ->       2'01 6'010001
+  transition:       2'00 5'1---1 ->       2'00 6'000001
+  transition:       2'10 5'----0 ->       2'00 6'001000
+  transition:       2'10 5'--0-1 ->       2'10 6'101000
+  transition:       2'10 5'--101 ->       2'10 6'101000
+  transition:       2'10 5'--111 ->       2'11 6'111000
+  transition:       2'01 5'----0 ->       2'00 6'000010
+  transition:       2'01 5'-0--1 ->       2'01 6'010010
+  transition:       2'01 5'01--1 ->       2'10 6'100010
+  transition:       2'01 5'11--1 ->       2'00 6'000010
+  transition:       2'11 5'----0 ->       2'00 6'000100
+  transition:       2'11 5'--0-1 ->       2'11 6'110100
+  transition:       2'11 5'--1-1 ->       2'00 6'000100
+Extracting FSM `\transmitter.state' from module `\uart_ip_core'.
+  found $dff cell for state register: $flatten\transmitter.$procdff$796
+  root of input selection tree: $flatten\transmitter.$0\state[1:0]
+  found reset state: 2'00 (guessed from mux tree)
+  found ctrl input: \PRESETn
+  found state code: 2'00
+  found ctrl input: $flatten\transmitter.$procmux$487_CMP
+  found ctrl input: $flatten\transmitter.$procmux$491_CMP
+  found ctrl input: $flatten\transmitter.$procmux$495_CMP
+  found ctrl input: $flatten\transmitter.$procmux$496_CMP
+  found ctrl input: $flatten\transmitter.$eq$/content/design.sv:109$174_Y
+  found ctrl input: $flatten\transmitter.$eq$/content/design.sv:86$170_Y
+  found state code: 2'11
+  found state code: 2'10
+  found ctrl input: \tx_start
+  found state code: 2'01
+  found ctrl output: $flatten\transmitter.$procmux$496_CMP
+  found ctrl output: $flatten\transmitter.$procmux$495_CMP
+  found ctrl output: $flatten\transmitter.$procmux$491_CMP
+  found ctrl output: $flatten\transmitter.$procmux$487_CMP
+  ctrl inputs: { $flatten\transmitter.$eq$/content/design.sv:86$170_Y $flatten\transmitter.$eq$/content/design.sv:109$174_Y \PRESETn \tx_start }
+  ctrl outputs: { $flatten\transmitter.$0\state[1:0] $flatten\transmitter.$procmux$487_CMP $flatten\transmitter.$procmux$491_CMP $flatten\transmitter.$procmux$495_CMP $flatten\transmitter.$procmux$496_CMP }
+  transition:       2'00 4'--0- ->       2'00 6'000001
+  transition:       2'00 4'--10 ->       2'00 6'000001
+  transition:       2'00 4'--11 ->       2'01 6'010001
+  transition:       2'10 4'--0- ->       2'00 6'000100
+  transition:       2'10 4'-01- ->       2'10 6'100100
+  transition:       2'10 4'011- ->       2'10 6'100100
+  transition:       2'10 4'111- ->       2'11 6'110100
+  transition:       2'01 4'--0- ->       2'00 6'000010
+  transition:       2'01 4'-01- ->       2'01 6'010010
+  transition:       2'01 4'-11- ->       2'10 6'100010
+  transition:       2'11 4'--0- ->       2'00 6'001000
+  transition:       2'11 4'-01- ->       2'11 6'111000
+  transition:       2'11 4'-11- ->       2'00 6'001000
+Extracting FSM `\tx_state' from module `\uart_ip_core'.
+  found $dff cell for state register: $procdff$781
+  root of input selection tree: $0\tx_state[1:0]
+  found reset state: 2'00 (guessed from mux tree)
+  found ctrl input: \PRESETn
+  found state code: 2'00
+  found ctrl input: $procmux$216_CMP
+  found ctrl input: $procmux$208_CMP
+  found ctrl input: $eq$/content/design.sv:648$119_Y
+  found ctrl input: \transmitter.tx_done
+  found state code: 2'10
+  found ctrl input: \tx_fifo.rd_en
+  found state code: 2'01
+  found ctrl output: $procmux$216_CMP
+  found ctrl output: $procmux$208_CMP
+  found ctrl output: $eq$/content/design.sv:648$119_Y
+  ctrl inputs: { \transmitter.tx_done \tx_fifo.rd_en \PRESETn }
+  ctrl outputs: { $0\tx_state[1:0] $eq$/content/design.sv:648$119_Y $procmux$208_CMP $procmux$216_CMP }
+  transition:       2'00 3'--0 ->       2'00 5'00100
+  transition:       2'00 3'-01 ->       2'00 5'00100
+  transition:       2'00 3'-11 ->       2'01 5'01100
+  transition:       2'10 3'--0 ->       2'00 5'00001
+  transition:       2'10 3'0-1 ->       2'10 5'10001
+  transition:       2'10 3'1-1 ->       2'00 5'00001
+  transition:       2'01 3'--0 ->       2'00 5'00010
+  transition:       2'01 3'--1 ->       2'10 5'10010
+
+3.8.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\tx_state$833' from module `\uart_ip_core'.
+Optimizing FSM `$fsm$\transmitter.state$827' from module `\uart_ip_core'.
+Optimizing FSM `$fsm$\receiver.state$821' from module `\uart_ip_core'.
+
+3.8.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_ip_core..
+Removed 33 unused cells and 33 unused wires.
+<suppressed ~34 debug messages>
+
+3.8.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\receiver.state$821' from module `\uart_ip_core'.
+  Removing unused output signal $flatten\receiver.$0\state[1:0] [0].
+  Removing unused output signal $flatten\receiver.$0\state[1:0] [1].
+Optimizing FSM `$fsm$\transmitter.state$827' from module `\uart_ip_core'.
+  Removing unused output signal $flatten\transmitter.$0\state[1:0] [0].
+  Removing unused output signal $flatten\transmitter.$0\state[1:0] [1].
+Optimizing FSM `$fsm$\tx_state$833' from module `\uart_ip_core'.
+  Removing unused output signal $procmux$216_CMP.
+  Removing unused output signal $0\tx_state[1:0] [0].
+  Removing unused output signal $0\tx_state[1:0] [1].
+
+3.8.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+Recoding FSM `$fsm$\receiver.state$821' from module `\uart_ip_core' using `auto' encoding:
+  mapping auto encoding to `one-hot` for this FSM.
+  00 -> ---1
+  10 -> --1-
+  01 -> -1--
+  11 -> 1---
+Recoding FSM `$fsm$\transmitter.state$827' from module `\uart_ip_core' using `auto' encoding:
+  mapping auto encoding to `one-hot` for this FSM.
+  00 -> ---1
+  10 -> --1-
+  01 -> -1--
+  11 -> 1---
+Recoding FSM `$fsm$\tx_state$833' from module `\uart_ip_core' using `auto' encoding:
+  mapping auto encoding to `one-hot` for this FSM.
+  00 -> --1
+  10 -> -1-
+  01 -> 1--
+
+3.8.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+FSM `$fsm$\receiver.state$821' from module `uart_ip_core':
+-------------------------------------
+
+  Information on FSM $fsm$\receiver.state$821 (\receiver.state):
+
+  Number of input signals:    5
+  Number of output signals:   4
+  Number of state bits:       4
+
+  Input signals:
+    0: \PRESETn
+    1: $flatten\receiver.$eq$/content/design.sv:245$161_Y
+    2: $flatten\receiver.$eq$/content/design.sv:240$146_Y
+    3: $flatten\receiver.$eq$/content/design.sv:218$143_Y
+    4: \receiver.rx_sync2
+
+  Output signals:
+    0: $flatten\receiver.$procmux$628_CMP
+    1: $flatten\receiver.$procmux$627_CMP
+    2: $flatten\receiver.$procmux$625_CMP
+    3: $flatten\receiver.$procmux$593_CMP
+
+  State encoding:
+    0:     4'---1  <RESET STATE>
+    1:     4'--1-
+    2:     4'-1--
+    3:     4'1---
+
+  Transition Table (state_in, ctrl_in, state_out, ctrl_out):
+      0:     0 5'----0   ->     0 4'0001
+      1:     0 5'1---1   ->     0 4'0001
+      2:     0 5'0---1   ->     2 4'0001
+      3:     1 5'----0   ->     0 4'1000
+      4:     1 5'--101   ->     1 4'1000
+      5:     1 5'--0-1   ->     1 4'1000
+      6:     1 5'--111   ->     3 4'1000
+      7:     2 5'----0   ->     0 4'0010
+      8:     2 5'11--1   ->     0 4'0010
+      9:     2 5'01--1   ->     1 4'0010
+     10:     2 5'-0--1   ->     2 4'0010
+     11:     3 5'----0   ->     0 4'0100
+     12:     3 5'--1-1   ->     0 4'0100
+     13:     3 5'--0-1   ->     3 4'0100
+
+-------------------------------------
+
+FSM `$fsm$\transmitter.state$827' from module `uart_ip_core':
+-------------------------------------
+
+  Information on FSM $fsm$\transmitter.state$827 (\transmitter.state):
+
+  Number of input signals:    4
+  Number of output signals:   4
+  Number of state bits:       4
+
+  Input signals:
+    0: \tx_start
+    1: \PRESETn
+    2: $flatten\transmitter.$eq$/content/design.sv:109$174_Y
+    3: $flatten\transmitter.$eq$/content/design.sv:86$170_Y
+
+  Output signals:
+    0: $flatten\transmitter.$procmux$496_CMP
+    1: $flatten\transmitter.$procmux$495_CMP
+    2: $flatten\transmitter.$procmux$491_CMP
+    3: $flatten\transmitter.$procmux$487_CMP
+
+  State encoding:
+    0:     4'---1  <RESET STATE>
+    1:     4'--1-
+    2:     4'-1--
+    3:     4'1---
+
+  Transition Table (state_in, ctrl_in, state_out, ctrl_out):
+      0:     0 4'--10   ->     0 4'0001
+      1:     0 4'--0-   ->     0 4'0001
+      2:     0 4'--11   ->     2 4'0001
+      3:     1 4'--0-   ->     0 4'0100
+      4:     1 4'-01-   ->     1 4'0100
+      5:     1 4'011-   ->     1 4'0100
+      6:     1 4'111-   ->     3 4'0100
+      7:     2 4'--0-   ->     0 4'0010
+      8:     2 4'-11-   ->     1 4'0010
+      9:     2 4'-01-   ->     2 4'0010
+     10:     3 4'--0-   ->     0 4'1000
+     11:     3 4'-11-   ->     0 4'1000
+     12:     3 4'-01-   ->     3 4'1000
+
+-------------------------------------
+
+FSM `$fsm$\tx_state$833' from module `uart_ip_core':
+-------------------------------------
+
+  Information on FSM $fsm$\tx_state$833 (\tx_state):
+
+  Number of input signals:    3
+  Number of output signals:   2
+  Number of state bits:       3
+
+  Input signals:
+    0: \PRESETn
+    1: \tx_fifo.rd_en
+    2: \transmitter.tx_done
+
+  Output signals:
+    0: $procmux$208_CMP
+    1: $eq$/content/design.sv:648$119_Y
+
+  State encoding:
+    0:      3'--1  <RESET STATE>
+    1:      3'-1-
+    2:      3'1--
+
+  Transition Table (state_in, ctrl_in, state_out, ctrl_out):
+      0:     0 3'--0   ->     0 2'10
+      1:     0 3'-01   ->     0 2'10
+      2:     0 3'-11   ->     2 2'10
+      3:     1 3'--0   ->     0 2'00
+      4:     1 3'1-1   ->     0 2'00
+      5:     1 3'0-1   ->     1 2'00
+      6:     2 3'--0   ->     0 2'01
+      7:     2 3'--1   ->     1 2'01
+
+-------------------------------------
+
+3.8.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+Mapping FSM `$fsm$\receiver.state$821' from module `\uart_ip_core'.
+Mapping FSM `$fsm$\transmitter.state$827' from module `\uart_ip_core'.
+Mapping FSM `$fsm$\tx_state$833' from module `\uart_ip_core'.
+
+3.9. Executing OPT pass (performing simple optimizations).
+
+3.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_ip_core.
+<suppressed ~4 debug messages>
+
+3.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_ip_core'.
+<suppressed ~18 debug messages>
+Removed a total of 6 cells.
+
+3.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \uart_ip_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~38 debug messages>
+
+3.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \uart_ip_core.
+Performed a total of 0 changes.
+
+3.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_ip_core'.
+Removed a total of 0 cells.
+
+3.9.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$780 ($dff) from module uart_ip_core (D = $procmux$207_Y, Q = \tx_start, rval = 1'0).
+Adding SRST signal on $flatten\tx_fifo.$procdff$789 ($dff) from module uart_ip_core (D = $flatten\tx_fifo.$procmux$464_Y, Q = \tx_fifo.rd_ptr, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:266:slice$963 ($sdff) from module uart_ip_core (D = $flatten\tx_fifo.$procmux$462_Y, Q = \tx_fifo.rd_ptr).
+Adding SRST signal on $flatten\tx_fifo.$procdff$788 ($dff) from module uart_ip_core (D = $flatten\tx_fifo.$procmux$473_Y, Q = \tx_fifo.wr_ptr, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:266:slice$965 ($sdff) from module uart_ip_core (D = $flatten\tx_fifo.$procmux$471_Y, Q = \tx_fifo.wr_ptr).
+Adding SRST signal on $flatten\tx_fifo.$procdff$787 ($dff) from module uart_ip_core (D = $flatten\tx_fifo.$procmux$446_Y, Q = \tx_fifo.count, rval = 5'00000).
+Adding EN signal on $auto$ff.cc:266:slice$967 ($sdff) from module uart_ip_core (D = $flatten\tx_fifo.$procmux$446_Y, Q = \tx_fifo.count).
+Adding SRST signal on $flatten\tx_fifo.$procdff$784 ($dff) from module uart_ip_core (D = $flatten\tx_fifo.$procmux$478_Y, Q = \tx_fifo.data_out, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$971 ($sdff) from module uart_ip_core (D = $flatten\tx_fifo.$memrd$\mem$/content/design.sv:368$200_DATA, Q = \tx_fifo.data_out).
+Adding SRST signal on $flatten\transmitter.$procdff$799 ($dff) from module uart_ip_core (D = $flatten\transmitter.$procmux$515_Y, Q = \transmitter.shift_reg, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$973 ($sdff) from module uart_ip_core (D = $flatten\transmitter.$procmux$515_Y, Q = \transmitter.shift_reg).
+Adding SRST signal on $flatten\transmitter.$procdff$798 ($dff) from module uart_ip_core (D = $flatten\transmitter.$procmux$530_Y, Q = \transmitter.bit_index, rval = 3'000).
+Adding EN signal on $auto$ff.cc:266:slice$985 ($sdff) from module uart_ip_core (D = $flatten\transmitter.$procmux$530_Y, Q = \transmitter.bit_index).
+Adding SRST signal on $flatten\transmitter.$procdff$797 ($dff) from module uart_ip_core (D = $flatten\transmitter.$procmux$486_Y, Q = \transmitter.clk_count, rval = 13'0000000000000).
+Adding SRST signal on $flatten\transmitter.$procdff$795 ($dff) from module uart_ip_core (D = $flatten\transmitter.$procmux$501_Y, Q = \transmitter.tx_done, rval = 1'0).
+Adding SRST signal on $flatten\transmitter.$procdff$794 ($dff) from module uart_ip_core (D = $flatten\transmitter.$procmux$561_Y, Q = \transmitter.tx_busy, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$997 ($sdff) from module uart_ip_core (D = $flatten\transmitter.$procmux$561_Y, Q = \transmitter.tx_busy).
+Adding SRST signal on $flatten\transmitter.$procdff$793 ($dff) from module uart_ip_core (D = $flatten\transmitter.$procmux$576_Y, Q = \transmitter.tx, rval = 1'1).
+Adding EN signal on $auto$ff.cc:266:slice$1005 ($sdff) from module uart_ip_core (D = $flatten\transmitter.$procmux$576_Y, Q = \transmitter.tx).
+Adding SRST signal on $flatten\rx_fifo.$procdff$789 ($dff) from module uart_ip_core (D = $flatten\rx_fifo.$procmux$464_Y, Q = \rx_fifo.rd_ptr, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:266:slice$1015 ($sdff) from module uart_ip_core (D = $flatten\rx_fifo.$procmux$462_Y, Q = \rx_fifo.rd_ptr).
+Adding SRST signal on $flatten\rx_fifo.$procdff$788 ($dff) from module uart_ip_core (D = $flatten\rx_fifo.$procmux$473_Y, Q = \rx_fifo.wr_ptr, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:266:slice$1017 ($sdff) from module uart_ip_core (D = $flatten\rx_fifo.$procmux$471_Y, Q = \rx_fifo.wr_ptr).
+Adding SRST signal on $flatten\rx_fifo.$procdff$787 ($dff) from module uart_ip_core (D = $flatten\rx_fifo.$procmux$446_Y, Q = \rx_fifo.count, rval = 5'00000).
+Adding EN signal on $auto$ff.cc:266:slice$1019 ($sdff) from module uart_ip_core (D = $flatten\rx_fifo.$procmux$446_Y, Q = \rx_fifo.count).
+Adding SRST signal on $flatten\rx_fifo.$procdff$785 ($dff) from module uart_ip_core (D = $flatten\rx_fifo.$logic_and$/content/design.sv:350$192_Y, Q = \rx_fifo.overflow, rval = 1'0).
+Adding SRST signal on $flatten\rx_fifo.$procdff$784 ($dff) from module uart_ip_core (D = $flatten\rx_fifo.$procmux$478_Y, Q = \rx_fifo.data_out, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$1024 ($sdff) from module uart_ip_core (D = $flatten\rx_fifo.$memrd$\mem$/content/design.sv:368$200_DATA, Q = \rx_fifo.data_out).
+Adding SRST signal on $flatten\receiver.$procdff$813 ($dff) from module uart_ip_core (D = \receiver.rx_sync1, Q = \receiver.rx_sync2, rval = 1'1).
+Adding SRST signal on $flatten\receiver.$procdff$812 ($dff) from module uart_ip_core (D = \uart_rxd, Q = \receiver.rx_sync1, rval = 1'1).
+Adding SRST signal on $flatten\receiver.$procdff$807 ($dff) from module uart_ip_core (D = $flatten\receiver.$procmux$658_Y, Q = \receiver.framing_error, rval = 1'0).
+Adding SRST signal on $flatten\receiver.$procdff$806 ($dff) from module uart_ip_core (D = $flatten\receiver.$procmux$710_Y, Q = \receiver.rx_busy, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$1031 ($sdff) from module uart_ip_core (D = $flatten\receiver.$procmux$710_Y, Q = \receiver.rx_busy).
+Adding SRST signal on $flatten\receiver.$procdff$805 ($dff) from module uart_ip_core (D = $flatten\receiver.$procmux$669_Y, Q = \receiver.rx_valid, rval = 1'0).
+Adding SRST signal on $flatten\receiver.$procdff$804 ($dff) from module uart_ip_core (D = $flatten\receiver.$procmux$731_Y, Q = \receiver.rx_data, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$1046 ($sdff) from module uart_ip_core (D = \receiver.shift_reg, Q = \receiver.rx_data).
+Adding SRST signal on $flatten\receiver.$procdff$803 ($dff) from module uart_ip_core (D = $flatten\receiver.$2$lookahead\shift_reg$128[7:0]$141, Q = \receiver.shift_reg, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$1050 ($sdff) from module uart_ip_core (D = $flatten\receiver.$2$lookahead\shift_reg$128[7:0]$141, Q = \receiver.shift_reg).
+Adding SRST signal on $flatten\receiver.$procdff$802 ($dff) from module uart_ip_core (D = $flatten\receiver.$procmux$743_Y, Q = \receiver.bit_index, rval = 3'000).
+Adding EN signal on $auto$ff.cc:266:slice$1058 ($sdff) from module uart_ip_core (D = $flatten\receiver.$procmux$743_Y, Q = \receiver.bit_index).
+Adding SRST signal on $flatten\receiver.$procdff$801 ($dff) from module uart_ip_core (D = $flatten\receiver.$procmux$684_Y, Q = \receiver.clk_count, rval = 13'0000000000000).
+Adding SRST signal on $flatten\apb_interface.$procdff$783 ($dff) from module uart_ip_core (D = $flatten\apb_interface.$procmux$411_Y, Q = \apb_interface.rx_pending, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$1067 ($sdff) from module uart_ip_core (D = $flatten\apb_interface.$procmux$411_Y, Q = \apb_interface.rx_pending).
+Adding SRST signal on $flatten\apb_interface.$procdff$782 ($dff) from module uart_ip_core (D = $flatten\apb_interface.$procmux$416_Y, Q = \apb_interface.control_reg, rval = 2'00).
+Adding EN signal on $auto$ff.cc:266:slice$1071 ($sdff) from module uart_ip_core (D = \PWDATA [1:0], Q = \apb_interface.control_reg).
+
+3.9.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_ip_core..
+Removed 42 unused cells and 69 unused wires.
+<suppressed ~43 debug messages>
+
+3.9.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_ip_core.
+<suppressed ~10 debug messages>
+
+3.9.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.9.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \uart_ip_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~30 debug messages>
+
+3.9.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \uart_ip_core.
+    New ctrl vector for $pmux cell $flatten\receiver.$procmux$624: \receiver.state [1]
+  Optimizing cells in module \uart_ip_core.
+Performed a total of 1 changes.
+
+3.9.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_ip_core'.
+<suppressed ~15 debug messages>
+Removed a total of 5 cells.
+
+3.9.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.9.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_ip_core..
+Removed 0 unused cells and 5 unused wires.
+<suppressed ~1 debug messages>
+
+3.9.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_ip_core.
+
+3.9.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.9.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \uart_ip_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~30 debug messages>
+
+3.9.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \uart_ip_core.
+Performed a total of 0 changes.
+
+3.9.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_ip_core'.
+Removed a total of 0 cells.
+
+3.9.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.9.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_ip_core..
+
+3.9.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_ip_core.
+
+3.9.23. Finished OPT passes. (There is nothing left to do.)
+
+3.10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 3) from port B of cell uart_ip_core.$auto$fsm_map.cc:77:implement_pattern_cache$866 ($eq).
+Removed top 1 bits (of 2) from port B of cell uart_ip_core.$auto$fsm_map.cc:77:implement_pattern_cache$926 ($eq).
+Removed top 1 bits (of 3) from port B of cell uart_ip_core.$auto$fsm_map.cc:77:implement_pattern_cache$908 ($eq).
+Removed top 24 bits (of 32) from mux cell uart_ip_core.$flatten\apb_interface.$procmux$292 ($mux).
+Removed top 1 bits (of 2) from port B of cell uart_ip_core.$auto$opt_dff.cc:195:make_patterns_logic$1053 ($ne).
+Removed top 26 bits (of 32) from mux cell uart_ip_core.$flatten\apb_interface.$procmux$247 ($mux).
+Removed top 4 bits (of 8) from port B of cell uart_ip_core.$flatten\apb_interface.$procmux$240_CMP0 ($eq).
+Removed top 30 bits (of 32) from mux cell uart_ip_core.$flatten\apb_interface.$procmux$227 ($mux).
+Removed top 4 bits (of 8) from port B of cell uart_ip_core.$flatten\apb_interface.$eq$/content/design.sv:488$107 ($eq).
+Removed top 5 bits (of 8) from port B of cell uart_ip_core.$flatten\apb_interface.$eq$/content/design.sv:463$93 ($eq).
+Removed top 1 bits (of 2) from port B of cell uart_ip_core.$flatten\tx_fifo.$procmux$447_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell uart_ip_core.$auto$opt_dff.cc:195:make_patterns_logic$1040 ($ne).
+Removed top 31 bits (of 32) from port B of cell uart_ip_core.$flatten\tx_fifo.$sub$/content/design.sv:382$204 ($sub).
+Removed top 27 bits (of 32) from port Y of cell uart_ip_core.$flatten\tx_fifo.$sub$/content/design.sv:382$204 ($sub).
+Removed top 31 bits (of 32) from port B of cell uart_ip_core.$flatten\tx_fifo.$add$/content/design.sv:380$203 ($add).
+Removed top 27 bits (of 32) from port Y of cell uart_ip_core.$flatten\tx_fifo.$add$/content/design.sv:380$203 ($add).
+Removed top 31 bits (of 32) from port B of cell uart_ip_core.$flatten\tx_fifo.$add$/content/design.sv:373$202 ($add).
+Removed top 28 bits (of 32) from port Y of cell uart_ip_core.$flatten\tx_fifo.$add$/content/design.sv:373$202 ($add).
+Removed top 31 bits (of 32) from port B of cell uart_ip_core.$flatten\tx_fifo.$add$/content/design.sv:361$199 ($add).
+Removed top 28 bits (of 32) from port Y of cell uart_ip_core.$flatten\tx_fifo.$add$/content/design.sv:361$199 ($add).
+Removed top 1 bits (of 2) from port B of cell uart_ip_core.$auto$opt_dff.cc:195:make_patterns_logic$1012 ($ne).
+Removed top 1 bits (of 2) from port B of cell uart_ip_core.$flatten\rx_fifo.$procmux$447_CMP0 ($eq).
+Removed top 31 bits (of 32) from port B of cell uart_ip_core.$flatten\rx_fifo.$sub$/content/design.sv:382$204 ($sub).
+Removed top 27 bits (of 32) from port Y of cell uart_ip_core.$flatten\rx_fifo.$sub$/content/design.sv:382$204 ($sub).
+Removed top 31 bits (of 32) from port B of cell uart_ip_core.$flatten\rx_fifo.$add$/content/design.sv:380$203 ($add).
+Removed top 27 bits (of 32) from port Y of cell uart_ip_core.$flatten\rx_fifo.$add$/content/design.sv:380$203 ($add).
+Removed top 31 bits (of 32) from port B of cell uart_ip_core.$flatten\rx_fifo.$add$/content/design.sv:373$202 ($add).
+Removed top 28 bits (of 32) from port Y of cell uart_ip_core.$flatten\rx_fifo.$add$/content/design.sv:373$202 ($add).
+Removed top 31 bits (of 32) from port B of cell uart_ip_core.$flatten\rx_fifo.$add$/content/design.sv:361$199 ($add).
+Removed top 28 bits (of 32) from port Y of cell uart_ip_core.$flatten\rx_fifo.$add$/content/design.sv:361$199 ($add).
+Removed top 1 bits (of 2) from port B of cell uart_ip_core.$auto$opt_dff.cc:195:make_patterns_logic$1010 ($ne).
+Removed top 1 bits (of 2) from port B of cell uart_ip_core.$auto$opt_dff.cc:195:make_patterns_logic$1002 ($ne).
+Removed top 1 bits (of 2) from port B of cell uart_ip_core.$auto$opt_dff.cc:195:make_patterns_logic$1036 ($ne).
+Removed top 1 bits (of 2) from port B of cell uart_ip_core.$auto$fsm_map.cc:77:implement_pattern_cache$884 ($eq).
+Removed top 31 bits (of 32) from port B of cell uart_ip_core.$flatten\transmitter.$add$/content/design.sv:103$173 ($add).
+Removed top 19 bits (of 32) from port Y of cell uart_ip_core.$flatten\transmitter.$add$/content/design.sv:103$173 ($add).
+Removed top 31 bits (of 32) from port B of cell uart_ip_core.$flatten\transmitter.$add$/content/design.sv:95$171 ($add).
+Removed top 29 bits (of 32) from port Y of cell uart_ip_core.$flatten\transmitter.$add$/content/design.sv:95$171 ($add).
+Removed top 1 bits (of 2) from port B of cell uart_ip_core.$auto$fsm_map.cc:77:implement_pattern_cache$950 ($eq).
+Removed top 1 bits (of 2) from port B of cell uart_ip_core.$auto$fsm_map.cc:77:implement_pattern_cache$941 ($eq).
+Removed top 1 bits (of 2) from port B of cell uart_ip_core.$auto$fsm_map.cc:77:implement_pattern_cache$875 ($eq).
+Removed top 1 bits (of 3) from port B of cell uart_ip_core.$auto$opt_dff.cc:195:make_patterns_logic$1038 ($ne).
+Removed top 1 bits (of 2) from port B of cell uart_ip_core.$auto$fsm_map.cc:77:implement_pattern_cache$871 ($eq).
+Removed top 31 bits (of 32) from port B of cell uart_ip_core.$flatten\receiver.$add$/content/design.sv:252$162 ($add).
+Removed top 29 bits (of 32) from port Y of cell uart_ip_core.$flatten\receiver.$add$/content/design.sv:252$162 ($add).
+Removed top 28 bits (of 32) from port A of cell uart_ip_core.$flatten\receiver.$neg$/content/design.sv:0$152 ($neg).
+Converting cell uart_ip_core.$flatten\receiver.$neg$/content/design.sv:0$152 ($neg) from signed to unsigned.
+Removed top 1 bits (of 4) from port A of cell uart_ip_core.$flatten\receiver.$neg$/content/design.sv:0$152 ($neg).
+Removed top 31 bits (of 32) from port B of cell uart_ip_core.$flatten\receiver.$add$/content/design.sv:234$145 ($add).
+Removed top 19 bits (of 32) from port Y of cell uart_ip_core.$flatten\receiver.$add$/content/design.sv:234$145 ($add).
+Removed top 1 bits (of 13) from port B of cell uart_ip_core.$flatten\receiver.$eq$/content/design.sv:218$143 ($eq).
+Removed top 24 bits (of 32) from wire uart_ip_core.$flatten\apb_interface.$4\PRDATA[31:0].
+Removed top 26 bits (of 32) from wire uart_ip_core.$flatten\apb_interface.$5\PRDATA[31:0].
+Removed top 30 bits (of 32) from wire uart_ip_core.$flatten\apb_interface.$6\PRDATA[31:0].
+Removed top 19 bits (of 32) from wire uart_ip_core.$flatten\receiver.$add$/content/design.sv:234$145_Y.
+Removed top 7 bits (of 13) from wire uart_ip_core.$flatten\receiver.$procmux$684_Y.
+Removed top 28 bits (of 32) from wire uart_ip_core.$flatten\rx_fifo.$add$/content/design.sv:361$199_Y.
+Removed top 3 bits (of 5) from wire uart_ip_core.$flatten\rx_fifo.$procmux$446_Y.
+Removed top 19 bits (of 32) from wire uart_ip_core.$flatten\transmitter.$add$/content/design.sv:103$173_Y.
+Removed top 29 bits (of 32) from wire uart_ip_core.$flatten\transmitter.$add$/content/design.sv:95$171_Y.
+Removed top 28 bits (of 32) from wire uart_ip_core.$flatten\tx_fifo.$add$/content/design.sv:361$199_Y.
+Removed top 28 bits (of 32) from wire uart_ip_core.$flatten\tx_fifo.$add$/content/design.sv:373$202_Y.
+Removed top 27 bits (of 32) from wire uart_ip_core.$flatten\tx_fifo.$add$/content/design.sv:380$203_Y.
+
+3.11. Executing PEEPOPT pass (run peephole optimizers).
+
+3.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_ip_core..
+Removed 0 unused cells and 12 unused wires.
+<suppressed ~1 debug messages>
+
+3.13. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module uart_ip_core:
+  creating $macc model for $flatten\receiver.$add$/content/design.sv:234$145 ($add).
+  creating $macc model for $flatten\receiver.$add$/content/design.sv:252$162 ($add).
+  creating $macc model for $flatten\receiver.$neg$/content/design.sv:0$152 ($neg).
+  creating $macc model for $flatten\rx_fifo.$add$/content/design.sv:361$199 ($add).
+  creating $macc model for $flatten\rx_fifo.$add$/content/design.sv:373$202 ($add).
+  creating $macc model for $flatten\rx_fifo.$add$/content/design.sv:380$203 ($add).
+  creating $macc model for $flatten\rx_fifo.$sub$/content/design.sv:382$204 ($sub).
+  creating $macc model for $flatten\transmitter.$add$/content/design.sv:103$173 ($add).
+  creating $macc model for $flatten\transmitter.$add$/content/design.sv:95$171 ($add).
+  creating $macc model for $flatten\tx_fifo.$add$/content/design.sv:361$199 ($add).
+  creating $macc model for $flatten\tx_fifo.$add$/content/design.sv:373$202 ($add).
+  creating $macc model for $flatten\tx_fifo.$add$/content/design.sv:380$203 ($add).
+  creating $macc model for $flatten\tx_fifo.$sub$/content/design.sv:382$204 ($sub).
+  creating $alu model for $macc $flatten\tx_fifo.$sub$/content/design.sv:382$204.
+  creating $alu model for $macc $flatten\tx_fifo.$add$/content/design.sv:380$203.
+  creating $alu model for $macc $flatten\tx_fifo.$add$/content/design.sv:373$202.
+  creating $alu model for $macc $flatten\tx_fifo.$add$/content/design.sv:361$199.
+  creating $alu model for $macc $flatten\transmitter.$add$/content/design.sv:95$171.
+  creating $alu model for $macc $flatten\transmitter.$add$/content/design.sv:103$173.
+  creating $alu model for $macc $flatten\rx_fifo.$sub$/content/design.sv:382$204.
+  creating $alu model for $macc $flatten\rx_fifo.$add$/content/design.sv:380$203.
+  creating $alu model for $macc $flatten\rx_fifo.$add$/content/design.sv:373$202.
+  creating $alu model for $macc $flatten\rx_fifo.$add$/content/design.sv:361$199.
+  creating $alu model for $macc $flatten\receiver.$neg$/content/design.sv:0$152.
+  creating $alu model for $macc $flatten\receiver.$add$/content/design.sv:252$162.
+  creating $alu model for $macc $flatten\receiver.$add$/content/design.sv:234$145.
+  creating $alu cell for $flatten\receiver.$add$/content/design.sv:234$145: $auto$alumacc.cc:485:replace_alu$1085
+  creating $alu cell for $flatten\receiver.$add$/content/design.sv:252$162: $auto$alumacc.cc:485:replace_alu$1088
+  creating $alu cell for $flatten\receiver.$neg$/content/design.sv:0$152: $auto$alumacc.cc:485:replace_alu$1091
+  creating $alu cell for $flatten\rx_fifo.$add$/content/design.sv:361$199: $auto$alumacc.cc:485:replace_alu$1094
+  creating $alu cell for $flatten\rx_fifo.$add$/content/design.sv:373$202: $auto$alumacc.cc:485:replace_alu$1097
+  creating $alu cell for $flatten\rx_fifo.$add$/content/design.sv:380$203: $auto$alumacc.cc:485:replace_alu$1100
+  creating $alu cell for $flatten\rx_fifo.$sub$/content/design.sv:382$204: $auto$alumacc.cc:485:replace_alu$1103
+  creating $alu cell for $flatten\transmitter.$add$/content/design.sv:103$173: $auto$alumacc.cc:485:replace_alu$1106
+  creating $alu cell for $flatten\transmitter.$add$/content/design.sv:95$171: $auto$alumacc.cc:485:replace_alu$1109
+  creating $alu cell for $flatten\tx_fifo.$add$/content/design.sv:361$199: $auto$alumacc.cc:485:replace_alu$1112
+  creating $alu cell for $flatten\tx_fifo.$add$/content/design.sv:373$202: $auto$alumacc.cc:485:replace_alu$1115
+  creating $alu cell for $flatten\tx_fifo.$add$/content/design.sv:380$203: $auto$alumacc.cc:485:replace_alu$1118
+  creating $alu cell for $flatten\tx_fifo.$sub$/content/design.sv:382$204: $auto$alumacc.cc:485:replace_alu$1121
+  created 13 $alu and 0 $macc cells.
+
+3.14. Executing SHARE pass (SAT-based resource sharing).
+
+3.15. Executing OPT pass (performing simple optimizations).
+
+3.15.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_ip_core.
+
+3.15.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_ip_core'.
+Removed a total of 0 cells.
+
+3.15.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \uart_ip_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~30 debug messages>
+
+3.15.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \uart_ip_core.
+Performed a total of 0 changes.
+
+3.15.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_ip_core'.
+Removed a total of 0 cells.
+
+3.15.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.15.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_ip_core..
+
+3.15.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_ip_core.
+
+3.15.9. Finished OPT passes. (There is nothing left to do.)
+
+3.16. Executing MEMORY pass.
+
+3.16.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+3.16.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+3.16.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+  Analyzing uart_ip_core.rx_fifo.mem write port 0.
+  Analyzing uart_ip_core.tx_fifo.mem write port 0.
+
+3.16.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+3.16.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+Checking read port `\rx_fifo.mem'[0] in module `\uart_ip_core': merging output FF to cell.
+    Write port 0: non-transparent.
+Checking read port `\tx_fifo.mem'[0] in module `\uart_ip_core': merging output FF to cell.
+    Write port 0: non-transparent.
+
+3.16.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_ip_core..
+Removed 2 unused cells and 18 unused wires.
+<suppressed ~3 debug messages>
+
+3.16.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+3.16.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+3.16.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_ip_core..
+
+3.16.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+3.17. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_ip_core..
+
+3.18. Executing OPT pass (performing simple optimizations).
+
+3.18.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_ip_core.
+<suppressed ~52 debug messages>
+
+3.18.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_ip_core'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+3.18.3. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $auto$ff.cc:266:slice$993 ($sdff) from module uart_ip_core (D = $auto$wreduce.cc:461:run$1080 [12:0], Q = \transmitter.clk_count, rval = 13'0000000000000).
+
+3.18.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_ip_core..
+Removed 2 unused cells and 35 unused wires.
+<suppressed ~3 debug messages>
+
+3.18.5. Rerunning OPT passes. (Removed registers in this run.)
+
+3.18.6. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_ip_core.
+
+3.18.7. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_ip_core'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+3.18.8. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.18.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_ip_core..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+3.18.10. Finished fast OPT passes.
+
+3.19. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+Mapping memory \rx_fifo.mem in module \uart_ip_core:
+  created 16 $dff cells and 0 static cells of width 8.
+Extracted data FF from read port 0 of uart_ip_core.rx_fifo.mem: $\rx_fifo.mem$rdreg[0]
+  read interface: 1 $dff and 15 $mux cells.
+  write interface: 16 write mux blocks.
+Mapping memory \tx_fifo.mem in module \uart_ip_core:
+  created 16 $dff cells and 0 static cells of width 8.
+Extracted data FF from read port 0 of uart_ip_core.tx_fifo.mem: $\tx_fifo.mem$rdreg[0]
+  read interface: 1 $dff and 15 $mux cells.
+  write interface: 16 write mux blocks.
+
+3.20. Executing OPT pass (performing simple optimizations).
+
+3.20.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_ip_core.
+<suppressed ~18 debug messages>
+
+3.20.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_ip_core'.
+Removed a total of 0 cells.
+
+3.20.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \uart_ip_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~51 debug messages>
+
+3.20.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \uart_ip_core.
+    Consolidated identical input bits for $mux cell $flatten\apb_interface.$procmux$356:
+      Old ports: A={ 24'000000000000000000000000 $auto$wreduce.cc:461:run$1073 [7:0] }, B=0, Y=$flatten\apb_interface.$3\PRDATA[31:0]
+      New ports: A=$auto$wreduce.cc:461:run$1073 [7:0], B=8'00000000, Y=$flatten\apb_interface.$3\PRDATA[31:0] [7:0]
+      New connections: $flatten\apb_interface.$3\PRDATA[31:0] [31:8] = 24'000000000000000000000000
+    New ctrl vector for $pmux cell $flatten\receiver.$procmux$710: $auto$opt_reduce.cc:134:opt_pmux$1564
+  Optimizing cells in module \uart_ip_core.
+    Consolidated identical input bits for $pmux cell $flatten\apb_interface.$procmux$393:
+      Old ports: A=0, B={ $flatten\apb_interface.$3\PRDATA[31:0] 26'00000000000000000000000000 $auto$wreduce.cc:461:run$1074 [5:0] 30'000000000000000000000000000000 $auto$wreduce.cc:461:run$1075 [1:0] }, Y=$flatten\apb_interface.$2\PRDATA[31:0]
+      New ports: A=8'00000000, B={ $flatten\apb_interface.$3\PRDATA[31:0] [7:0] 2'00 $auto$wreduce.cc:461:run$1074 [5:0] 6'000000 $auto$wreduce.cc:461:run$1075 [1:0] }, Y=$flatten\apb_interface.$2\PRDATA[31:0] [7:0]
+      New connections: $flatten\apb_interface.$2\PRDATA[31:0] [31:8] = 24'000000000000000000000000
+  Optimizing cells in module \uart_ip_core.
+    Consolidated identical input bits for $mux cell $flatten\apb_interface.$procmux$406:
+      Old ports: A=0, B=$flatten\apb_interface.$2\PRDATA[31:0], Y=\PRDATA
+      New ports: A=8'00000000, B=$flatten\apb_interface.$2\PRDATA[31:0] [7:0], Y=\PRDATA [7:0]
+      New connections: \PRDATA [31:8] = 24'000000000000000000000000
+  Optimizing cells in module \uart_ip_core.
+Performed a total of 4 changes.
+
+3.20.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_ip_core'.
+Removed a total of 0 cells.
+
+3.20.6. Executing OPT_SHARE pass.
+    Found cells that share an operand and can be merged by moving the $mux $flatten\rx_fifo.$procmux$446 in front of them:
+        $auto$alumacc.cc:485:replace_alu$1103
+        $auto$alumacc.cc:485:replace_alu$1100
+
+    Found cells that share an operand and can be merged by moving the $mux $flatten\tx_fifo.$procmux$446 in front of them:
+        $auto$alumacc.cc:485:replace_alu$1121
+        $auto$alumacc.cc:485:replace_alu$1118
+
+3.20.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.20.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_ip_core..
+Removed 1 unused cells and 85 unused wires.
+<suppressed ~2 debug messages>
+
+3.20.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_ip_core.
+<suppressed ~4 debug messages>
+
+3.20.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.20.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \uart_ip_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~51 debug messages>
+
+3.20.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \uart_ip_core.
+    Consolidated identical input bits for $mux cell $auto$opt_share.cc:244:merge_operators$1568:
+      Old ports: A=5'11111, B=5'00001, Y=$auto$rtlil.cc:2498:Mux$1569
+      New ports: A=1'1, B=1'0, Y=$auto$rtlil.cc:2498:Mux$1569 [1]
+      New connections: { $auto$rtlil.cc:2498:Mux$1569 [4:2] $auto$rtlil.cc:2498:Mux$1569 [0] } = { $auto$rtlil.cc:2498:Mux$1569 [1] $auto$rtlil.cc:2498:Mux$1569 [1] $auto$rtlil.cc:2498:Mux$1569 [1] 1'1 }
+    Consolidated identical input bits for $mux cell $auto$opt_share.cc:244:merge_operators$1575:
+      Old ports: A=5'11111, B=5'00001, Y=$auto$rtlil.cc:2498:Mux$1576
+      New ports: A=1'1, B=1'0, Y=$auto$rtlil.cc:2498:Mux$1576 [1]
+      New connections: { $auto$rtlil.cc:2498:Mux$1576 [4:2] $auto$rtlil.cc:2498:Mux$1576 [0] } = { $auto$rtlil.cc:2498:Mux$1576 [1] $auto$rtlil.cc:2498:Mux$1576 [1] $auto$rtlil.cc:2498:Mux$1576 [1] 1'1 }
+  Optimizing cells in module \uart_ip_core.
+Performed a total of 2 changes.
+
+3.20.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_ip_core'.
+Removed a total of 0 cells.
+
+3.20.14. Executing OPT_SHARE pass.
+
+3.20.15. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $memory\tx_fifo.mem[9]$1376 ($dff) from module uart_ip_core (D = \PWDATA [7:0], Q = \tx_fifo.mem[9]).
+Adding EN signal on $memory\tx_fifo.mem[8]$1374 ($dff) from module uart_ip_core (D = \PWDATA [7:0], Q = \tx_fifo.mem[8]).
+Adding EN signal on $memory\tx_fifo.mem[7]$1372 ($dff) from module uart_ip_core (D = \PWDATA [7:0], Q = \tx_fifo.mem[7]).
+Adding EN signal on $memory\tx_fifo.mem[6]$1370 ($dff) from module uart_ip_core (D = \PWDATA [7:0], Q = \tx_fifo.mem[6]).
+Adding EN signal on $memory\tx_fifo.mem[5]$1368 ($dff) from module uart_ip_core (D = \PWDATA [7:0], Q = \tx_fifo.mem[5]).
+Adding EN signal on $memory\tx_fifo.mem[4]$1366 ($dff) from module uart_ip_core (D = \PWDATA [7:0], Q = \tx_fifo.mem[4]).
+Adding EN signal on $memory\tx_fifo.mem[3]$1364 ($dff) from module uart_ip_core (D = \PWDATA [7:0], Q = \tx_fifo.mem[3]).
+Adding EN signal on $memory\tx_fifo.mem[2]$1362 ($dff) from module uart_ip_core (D = \PWDATA [7:0], Q = \tx_fifo.mem[2]).
+Adding EN signal on $memory\tx_fifo.mem[1]$1360 ($dff) from module uart_ip_core (D = \PWDATA [7:0], Q = \tx_fifo.mem[1]).
+Adding EN signal on $memory\tx_fifo.mem[15]$1388 ($dff) from module uart_ip_core (D = \PWDATA [7:0], Q = \tx_fifo.mem[15]).
+Adding EN signal on $memory\tx_fifo.mem[14]$1386 ($dff) from module uart_ip_core (D = \PWDATA [7:0], Q = \tx_fifo.mem[14]).
+Adding EN signal on $memory\tx_fifo.mem[13]$1384 ($dff) from module uart_ip_core (D = \PWDATA [7:0], Q = \tx_fifo.mem[13]).
+Adding EN signal on $memory\tx_fifo.mem[12]$1382 ($dff) from module uart_ip_core (D = \PWDATA [7:0], Q = \tx_fifo.mem[12]).
+Adding EN signal on $memory\tx_fifo.mem[11]$1380 ($dff) from module uart_ip_core (D = \PWDATA [7:0], Q = \tx_fifo.mem[11]).
+Adding EN signal on $memory\tx_fifo.mem[10]$1378 ($dff) from module uart_ip_core (D = \PWDATA [7:0], Q = \tx_fifo.mem[10]).
+Adding EN signal on $memory\tx_fifo.mem[0]$1358 ($dff) from module uart_ip_core (D = \PWDATA [7:0], Q = \tx_fifo.mem[0]).
+Adding EN signal on $memory\rx_fifo.mem[9]$1171 ($dff) from module uart_ip_core (D = \receiver.rx_data, Q = \rx_fifo.mem[9]).
+Adding EN signal on $memory\rx_fifo.mem[8]$1169 ($dff) from module uart_ip_core (D = \receiver.rx_data, Q = \rx_fifo.mem[8]).
+Adding EN signal on $memory\rx_fifo.mem[7]$1167 ($dff) from module uart_ip_core (D = \receiver.rx_data, Q = \rx_fifo.mem[7]).
+Adding EN signal on $memory\rx_fifo.mem[6]$1165 ($dff) from module uart_ip_core (D = \receiver.rx_data, Q = \rx_fifo.mem[6]).
+Adding EN signal on $memory\rx_fifo.mem[5]$1163 ($dff) from module uart_ip_core (D = \receiver.rx_data, Q = \rx_fifo.mem[5]).
+Adding EN signal on $memory\rx_fifo.mem[4]$1161 ($dff) from module uart_ip_core (D = \receiver.rx_data, Q = \rx_fifo.mem[4]).
+Adding EN signal on $memory\rx_fifo.mem[3]$1159 ($dff) from module uart_ip_core (D = \receiver.rx_data, Q = \rx_fifo.mem[3]).
+Adding EN signal on $memory\rx_fifo.mem[2]$1157 ($dff) from module uart_ip_core (D = \receiver.rx_data, Q = \rx_fifo.mem[2]).
+Adding EN signal on $memory\rx_fifo.mem[1]$1155 ($dff) from module uart_ip_core (D = \receiver.rx_data, Q = \rx_fifo.mem[1]).
+Adding EN signal on $memory\rx_fifo.mem[15]$1183 ($dff) from module uart_ip_core (D = \receiver.rx_data, Q = \rx_fifo.mem[15]).
+Adding EN signal on $memory\rx_fifo.mem[14]$1181 ($dff) from module uart_ip_core (D = \receiver.rx_data, Q = \rx_fifo.mem[14]).
+Adding EN signal on $memory\rx_fifo.mem[13]$1179 ($dff) from module uart_ip_core (D = \receiver.rx_data, Q = \rx_fifo.mem[13]).
+Adding EN signal on $memory\rx_fifo.mem[12]$1177 ($dff) from module uart_ip_core (D = \receiver.rx_data, Q = \rx_fifo.mem[12]).
+Adding EN signal on $memory\rx_fifo.mem[11]$1175 ($dff) from module uart_ip_core (D = \receiver.rx_data, Q = \rx_fifo.mem[11]).
+Adding EN signal on $memory\rx_fifo.mem[10]$1173 ($dff) from module uart_ip_core (D = \receiver.rx_data, Q = \rx_fifo.mem[10]).
+Adding EN signal on $memory\rx_fifo.mem[0]$1153 ($dff) from module uart_ip_core (D = \receiver.rx_data, Q = \rx_fifo.mem[0]).
+
+3.20.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_ip_core..
+Removed 32 unused cells and 36 unused wires.
+<suppressed ~33 debug messages>
+
+3.20.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_ip_core.
+<suppressed ~2 debug messages>
+
+3.20.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.20.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \uart_ip_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~17 debug messages>
+
+3.20.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \uart_ip_core.
+Performed a total of 0 changes.
+
+3.20.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_ip_core'.
+Removed a total of 0 cells.
+
+3.20.22. Executing OPT_SHARE pass.
+
+3.20.23. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.20.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_ip_core..
+
+3.20.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_ip_core.
+
+3.20.26. Finished OPT passes. (There is nothing left to do.)
+
+3.21. Executing TECHMAP pass (map to technology primitives).
+
+3.21.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+3.21.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $dffe.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $dff.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $sdff.
+Using extmapper simplemap for cells of type $sdffe.
+Using template $paramod$645fe0cc96ae5edb83bff90cc2c78f4a20ca3e3c\_90_pmux for cells of type $pmux.
+Using template $paramod$b3b6ac92d800c6f07aa48f510f923d86a674e5a7\_90_pmux for cells of type $pmux.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $logic_or.
+Using template $paramod$215440792383f7884e57d9c95f84e9552d0bf4ac\_90_alu for cells of type $alu.
+Using template $paramod$b18e16801adf491a64caa0542270798e5d4ac6b6\_90_alu for cells of type $alu.
+Using template $paramod$32a7b7b86c07519b7537abc18e96f0331f97914d\_90_alu for cells of type $alu.
+Using template $paramod$c5c783b17ab1d780abfad8cfe6563a0a7b47a3b0\_90_pmux for cells of type $pmux.
+Using template $paramod$3ef7d3dd227da7627a99c5e5a6a4deb817573e39\_90_alu for cells of type $alu.
+Using template $paramod$0c16c00f0f574905a99617e9ad4871dd8ff9dbb0\_90_pmux for cells of type $pmux.
+Using template $paramod$117a422dd91271f31dcbd629d7b52dc0eb1e49ab\_90_alu for cells of type $alu.
+Using template $paramod$constmap:104da9d1db7a1a3d3040fc47e9181bb90c2db772$paramod$21dee603dc19e4530a14795556c80eafcc4f26b8\_90_shift_shiftx for cells of type $shift.
+Analyzing pattern of constant bits for this cell:
+  Constant input on bit 0 of port A: 1'1
+Creating constmapped module `$paramod$constmap:53f81d327ce76cbf6a8a98434119a90a4847620f$paramod$21dee603dc19e4530a14795556c80eafcc4f26b8\_90_shift_shiftx'.
+
+3.21.26. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$constmap:53f81d327ce76cbf6a8a98434119a90a4847620f$paramod$21dee603dc19e4530a14795556c80eafcc4f26b8\_90_shift_shiftx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$3380.
+    dead port 2/2 on $mux $procmux$3374.
+    dead port 2/2 on $mux $procmux$3368.
+    dead port 2/2 on $mux $procmux$3362.
+Removed 4 multiplexer ports.
+<suppressed ~824 debug messages>
+
+3.21.27. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$constmap:53f81d327ce76cbf6a8a98434119a90a4847620f$paramod$21dee603dc19e4530a14795556c80eafcc4f26b8\_90_shift_shiftx.
+<suppressed ~29 debug messages>
+Removed 0 unused cells and 9 unused wires.
+Using template $paramod$constmap:53f81d327ce76cbf6a8a98434119a90a4847620f$paramod$21dee603dc19e4530a14795556c80eafcc4f26b8\_90_shift_shiftx for cells of type $shift.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000011 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000001101 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000101 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000100 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000100000 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~1153 debug messages>
+
+3.22. Executing OPT pass (performing simple optimizations).
+
+3.22.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_ip_core.
+<suppressed ~1077 debug messages>
+
+3.22.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_ip_core'.
+<suppressed ~714 debug messages>
+Removed a total of 238 cells.
+
+3.22.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.22.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_ip_core..
+Removed 46 unused cells and 989 unused wires.
+<suppressed ~47 debug messages>
+
+3.22.5. Finished fast OPT passes.
+
+3.23. Executing ABC pass (technology mapping using ABC).
+
+3.23.1. Extracting gate netlist of module `\uart_ip_core' to `<abc-temp-dir>/input.blif'..
+Extracted 1078 gates and 1458 wires to a netlist network with 378 inputs and 169 outputs.
+
+3.23.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.23.1.2. Re-integrating ABC results.
+ABC RESULTS:               MUX cells:      252
+ABC RESULTS:               NOT cells:       26
+ABC RESULTS:               AND cells:       29
+ABC RESULTS:             ORNOT cells:       57
+ABC RESULTS:              XNOR cells:       15
+ABC RESULTS:              NAND cells:       57
+ABC RESULTS:               NOR cells:       24
+ABC RESULTS:                OR cells:      194
+ABC RESULTS:            ANDNOT cells:      234
+ABC RESULTS:               XOR cells:       44
+ABC RESULTS:        internal signals:      911
+ABC RESULTS:           input signals:      378
+ABC RESULTS:          output signals:      169
+Removing temp directory.
+
+3.24. Executing OPT pass (performing simple optimizations).
+
+3.24.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_ip_core.
+<suppressed ~112 debug messages>
+
+3.24.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_ip_core'.
+Removed a total of 0 cells.
+
+3.24.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.24.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_ip_core..
+Removed 4 unused cells and 961 unused wires.
+<suppressed ~25 debug messages>
+
+3.24.5. Finished fast OPT passes.
+
+3.25. Executing HIERARCHY pass (managing design hierarchy).
+
+3.25.1. Analyzing design hierarchy..
+Top module:  \uart_ip_core
+
+3.25.2. Analyzing design hierarchy..
+Top module:  \uart_ip_core
+Removed 0 unused modules.
+
+3.26. Printing statistics.
+
+=== uart_ip_core ===
+
+   Number of wires:                988
+   Number of wire bits:           1571
+   Number of public wires:         120
+   Number of public wire bits:     645
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1306
+     $_ANDNOT_                     234
+     $_AND_                         29
+     $_DFFE_PP_                    256
+     $_DFF_P_                       11
+     $_MUX_                        252
+     $_NAND_                        57
+     $_NOR_                         24
+     $_NOT_                         22
+     $_ORNOT_                       57
+     $_OR_                         194
+     $_SDFFE_PN0P_                  77
+     $_SDFFE_PN1P_                   1
+     $_SDFF_PN0_                    18
+     $_SDFF_PN1_                     2
+     $_SDFF_PP0_                    13
+     $_XNOR_                        15
+     $_XOR_                         44
+
+3.27. Executing CHECK pass (checking for obvious problems).
+Checking module uart_ip_core...
+Found and reported 0 problems.
+
+4. Executing DFFLIBMAP pass (mapping DFF cells to sequential cells from liberty file).
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtn_1' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_4' - skipping.
+  cell sky130_fd_sc_hd__dfxtp_1 (noninv, pins=3, area=20.02) is a direct match for cell type $_DFF_P_.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtn_1' - skipping.
+  cell sky130_fd_sc_hd__dfrtn_1 (noninv, pins=4, area=25.02) is a direct match for cell type $_DFF_NN0_.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtn_1' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_4' - skipping.
+  cell sky130_fd_sc_hd__dfrtp_1 (noninv, pins=4, area=25.02) is a direct match for cell type $_DFF_PN0_.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_4' - skipping.
+  cell sky130_fd_sc_hd__dfstp_2 (noninv, pins=4, area=26.28) is a direct match for cell type $_DFF_PN1_.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtn_1' - skipping.
+  cell sky130_fd_sc_hd__dfbbn_1 (noninv, pins=6, area=32.53) is a direct match for cell type $_DFFSR_NNN_.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtn_1' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_4' - skipping.
+  cell sky130_fd_sc_hd__dfbbp_1 (noninv, pins=6, area=32.53) is a direct match for cell type $_DFFSR_PNN_.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_4' - skipping.
+  final dff cell mappings:
+    unmapped dff cell: $_DFF_N_
+    \sky130_fd_sc_hd__dfxtp_1 _DFF_P_ (.CLK( C), .D( D), .Q( Q));
+    \sky130_fd_sc_hd__dfrtn_1 _DFF_NN0_ (.CLK_N( C), .D( D), .Q( Q), .RESET_B( R));
+    unmapped dff cell: $_DFF_NN1_
+    unmapped dff cell: $_DFF_NP0_
+    unmapped dff cell: $_DFF_NP1_
+    \sky130_fd_sc_hd__dfrtp_1 _DFF_PN0_ (.CLK( C), .D( D), .Q( Q), .RESET_B( R));
+    \sky130_fd_sc_hd__dfstp_2 _DFF_PN1_ (.CLK( C), .D( D), .Q( Q), .SET_B( R));
+    unmapped dff cell: $_DFF_PP0_
+    unmapped dff cell: $_DFF_PP1_
+    \sky130_fd_sc_hd__dfbbn_1 _DFFSR_NNN_ (.CLK_N( C), .D( D), .Q( Q), .Q_N(~Q), .RESET_B( R), .SET_B( S));
+    unmapped dff cell: $_DFFSR_NNP_
+    unmapped dff cell: $_DFFSR_NPN_
+    unmapped dff cell: $_DFFSR_NPP_
+    \sky130_fd_sc_hd__dfbbp_1 _DFFSR_PNN_ (.CLK( C), .D( D), .Q( Q), .Q_N(~Q), .RESET_B( R), .SET_B( S));
+    unmapped dff cell: $_DFFSR_PNP_
+    unmapped dff cell: $_DFFSR_PPN_
+    unmapped dff cell: $_DFFSR_PPP_
+
+4.1. Executing DFFLEGALIZE pass (convert FFs to types supported by the target).
+Mapping DFF cells in module `\uart_ip_core':
+  mapped 378 $_DFF_P_ cells to \sky130_fd_sc_hd__dfxtp_1 cells.
+
+5. Executing ABC pass (technology mapping using ABC).
+
+5.1. Extracting gate netlist of module `\uart_ip_core' to `<abc-temp-dir>/input.blif'..
+Extracted 1373 gates and 1772 wires to a netlist network with 397 inputs and 388 outputs.
+
+5.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_lib -w /content/sky130.lib 
+ABC: Parsing finished successfully.  Parsing time =     0.15 sec
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__decap_12" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__decap_3" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__decap_4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__decap_6" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__decap_8" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfbbn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfbbn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfbbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrtn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrtp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfsbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfsbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfstp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfstp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfstp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxtp_4".
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__diode_2" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__dlclkp_1" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__dlclkp_2" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__dlclkp_4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrbn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrbn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrtn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrtn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrtn_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrtp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxbn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxbn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtn_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtp_1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__ebufn_1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__ebufn_2".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__ebufn_4".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__ebufn_8".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__edfxbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__edfxtp_1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvn_0".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvn_1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvn_2".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvn_4".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvn_8".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvp_1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvp_2".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvp_4".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvp_8".
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_bleeder_1" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_decapkapwr_12" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_decapkapwr_3" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_decapkapwr_4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_decapkapwr_6" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_decapkapwr_8" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__lpflow_inputisolatch_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfbbn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfbbn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfbbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfrbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfrbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfrtn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfrtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfrtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfrtp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfsbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfsbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfstp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfstp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfstp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfxbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfxbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfxtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfxtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfxtp_4".
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__sdlclkp_1" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__sdlclkp_2" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__sdlclkp_4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxtp_4".
+ABC: Library "sky130_fd_sc_hd__tt_025C_1v80" from "/content/sky130.lib" has 334 cells (94 skipped: 63 seq; 13 tri-state; 18 no func; 0 dont_use).  Time =     0.22 sec
+ABC: Memory =   19.81 MB. Time =     0.22 sec
+ABC: Warning: Detected 9 multi-output gates (for example, "sky130_fd_sc_hd__fa_1").
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+5.1.2. Re-integrating ABC results.
+ABC RESULTS:   sky130_fd_sc_hd__a2111o_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__a41o_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__nand4b_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__or4b_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__nand3b_1 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__a31o_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__a221o_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__a222oi_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__a32oi_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__a41oi_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o21ba_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__lpflow_isobufsrc_1 cells:       10
+ABC RESULTS:   sky130_fd_sc_hd__maj3_1 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__a22oi_1 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__o311ai_0 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__a221oi_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o211ai_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__mux4_2 cells:       80
+ABC RESULTS:   sky130_fd_sc_hd__and4_1 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__or4_1 cells:        5
+ABC RESULTS:   sky130_fd_sc_hd__o22ai_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__xnor2_1 cells:       16
+ABC RESULTS:   sky130_fd_sc_hd__nor3b_1 cells:        5
+ABC RESULTS:   sky130_fd_sc_hd__and3_1 cells:       19
+ABC RESULTS:   sky130_fd_sc_hd__and2_0 cells:        7
+ABC RESULTS:   sky130_fd_sc_hd__nor4_1 cells:        7
+ABC RESULTS:   sky130_fd_sc_hd__xor2_1 cells:       10
+ABC RESULTS:   sky130_fd_sc_hd__o41ai_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__nor4b_1 cells:        7
+ABC RESULTS:   sky130_fd_sc_hd__or3_1 cells:        5
+ABC RESULTS:   sky130_fd_sc_hd__nand2_1 cells:       64
+ABC RESULTS:   sky130_fd_sc_hd__o31ai_1 cells:        7
+ABC RESULTS:   sky130_fd_sc_hd__lpflow_inputiso1p_1 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__nand4_1 cells:       10
+ABC RESULTS:   sky130_fd_sc_hd__mux2i_1 cells:       21
+ABC RESULTS:   sky130_fd_sc_hd__o21a_1 cells:        6
+ABC RESULTS:   sky130_fd_sc_hd__o21ai_0 cells:       23
+ABC RESULTS:   sky130_fd_sc_hd__clkinv_1 cells:       15
+ABC RESULTS:   sky130_fd_sc_hd__a211oi_1 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__nor4bb_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__nor2_1 cells:       79
+ABC RESULTS:   sky130_fd_sc_hd__a31oi_1 cells:        5
+ABC RESULTS:   sky130_fd_sc_hd__a21oi_1 cells:       65
+ABC RESULTS:   sky130_fd_sc_hd__nor3_1 cells:       24
+ABC RESULTS:   sky130_fd_sc_hd__nand3_1 cells:       35
+ABC RESULTS:   sky130_fd_sc_hd__mux2_1 cells:      256
+ABC RESULTS:   sky130_fd_sc_hd__nand2b_1 cells:        7
+ABC RESULTS:        internal signals:      987
+ABC RESULTS:           input signals:      397
+ABC RESULTS:          output signals:      388
+Removing temp directory.
+Removed 0 unused cells and 1727 unused wires.
+
+6. Printing statistics.
+
+=== uart_ip_core ===
+
+   Number of wires:                931
+   Number of wire bits:           1456
+   Number of public wires:         113
+   Number of public wire bits:     638
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1206
+     sky130_fd_sc_hd__a2111o_1       1
+     sky130_fd_sc_hd__a211oi_1       3
+     sky130_fd_sc_hd__a21oi_1       65
+     sky130_fd_sc_hd__a221o_1        1
+     sky130_fd_sc_hd__a221oi_1       1
+     sky130_fd_sc_hd__a222oi_1       2
+     sky130_fd_sc_hd__a22oi_1        4
+     sky130_fd_sc_hd__a31o_1         1
+     sky130_fd_sc_hd__a31oi_1        5
+     sky130_fd_sc_hd__a32oi_1        1
+     sky130_fd_sc_hd__a41o_1         1
+     sky130_fd_sc_hd__a41oi_1        1
+     sky130_fd_sc_hd__and2_0         7
+     sky130_fd_sc_hd__and3_1        19
+     sky130_fd_sc_hd__and4_1         3
+     sky130_fd_sc_hd__clkinv_1      15
+     sky130_fd_sc_hd__dfxtp_1      378
+     sky130_fd_sc_hd__lpflow_inputiso1p_1      4
+     sky130_fd_sc_hd__lpflow_isobufsrc_1     10
+     sky130_fd_sc_hd__maj3_1         3
+     sky130_fd_sc_hd__mux2_1       256
+     sky130_fd_sc_hd__mux2i_1       21
+     sky130_fd_sc_hd__mux4_2        80
+     sky130_fd_sc_hd__nand2_1       64
+     sky130_fd_sc_hd__nand2b_1       7
+     sky130_fd_sc_hd__nand3_1       35
+     sky130_fd_sc_hd__nand3b_1       4
+     sky130_fd_sc_hd__nand4_1       10
+     sky130_fd_sc_hd__nand4b_1       1
+     sky130_fd_sc_hd__nor2_1        79
+     sky130_fd_sc_hd__nor3_1        24
+     sky130_fd_sc_hd__nor3b_1        5
+     sky130_fd_sc_hd__nor4_1         7
+     sky130_fd_sc_hd__nor4b_1        7
+     sky130_fd_sc_hd__nor4bb_1       2
+     sky130_fd_sc_hd__o211ai_1       2
+     sky130_fd_sc_hd__o21a_1         6
+     sky130_fd_sc_hd__o21ai_0       23
+     sky130_fd_sc_hd__o21ba_1        1
+     sky130_fd_sc_hd__o22ai_1        1
+     sky130_fd_sc_hd__o311ai_0       1
+     sky130_fd_sc_hd__o31ai_1        7
+     sky130_fd_sc_hd__o41ai_1        1
+     sky130_fd_sc_hd__or3_1          5
+     sky130_fd_sc_hd__or4_1          5
+     sky130_fd_sc_hd__or4b_1         1
+     sky130_fd_sc_hd__xnor2_1       16
+     sky130_fd_sc_hd__xor2_1        10
+
+   Chip area for module '\uart_ip_core': 15028.163200
+
+7. Executing Verilog backend.
+Dumping module `\uart_ip_core'.
+
+Warnings: 26 unique messages, 234 total
+End of script. Logfile hash: 90c61108bd, CPU: user 2.32s system 0.04s, MEM: 104.58 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Time spent: 31% 2x abc (1 sec), 16% 33x opt_expr (0 sec), ...

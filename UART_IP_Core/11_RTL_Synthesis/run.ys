@@ -1,0 +1,15 @@
+read_verilog -sv design.sv
+
+hierarchy -check -top uart_ip_core
+
+synth -top uart_ip_core
+
+tee -o synthesis_check.txt check -assert
+
+tee -o synthesis_report.txt stat
+
+write_verilog -noattr output.v
+
+write_json output.json
+
+select -module uart_ip_core

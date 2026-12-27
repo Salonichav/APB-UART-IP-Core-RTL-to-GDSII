@@ -1,0 +1,608 @@
+OpenROAD 26Q4-4911-gb6acd764df 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[WARNING RCX-0514] The ext_model_file option is deprecated. Use set_extraction_rules_file command instead.
+[INFO RCX-0435] Reading extraction model file /content/OpenROAD-flow-scripts/flow/platforms/sky130hd/rcx_patterns.rules ...
+[INFO RCX-0434] Defined process_corner MinMax0 with ext_model_index 0 (using extRulesFile defaults)
+[INFO RCX-0436] RC segment generation uart_ip_core (max_merge_res 50.0) ...
+[INFO RCX-0040] Final 5755 rc segments
+[INFO RCX-0439] Coupling Cap extraction uart_ip_core ...
+[INFO RCX-0440] Coupling threshhold is 0.1000 fF, coupling capacitance less than 0.1000 fF will be grounded.
+[INFO RCX-0442] 56% of 10539 wires extracted
+[INFO RCX-0442] 100% of 10539 wires extracted
+[INFO RCX-0045] Extract 1380 nets, 7111 rsegs, 7111 caps, 9505 ccs
+[INFO RCX-0443] 1380 nets finished
+===== POST-ROUTING SETUP TIMING =====
+Startpoint: PADDR[6] (input port clocked by PCLK)
+Endpoint: PSLVERR (output port clocked by PCLK)
+Path Group: PCLK
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock PCLK (rise edge)
+   0.00    0.00   clock network delay (propagated)
+   2.00    2.00 v input external delay
+   0.00    2.00 v PADDR[6] (in)
+   0.52    2.52 v hold27/X (sky130_fd_sc_hd__dlygate4sd3_1)
+   0.48    3.00 v _0829_/X (sky130_fd_sc_hd__or4_1)
+   1.01    4.00 ^ _0843_/Y (sky130_fd_sc_hd__nor4b_1)
+   0.14    4.14 v _0844_/Y (sky130_fd_sc_hd__nand2_1)
+   0.30    4.45 v _0845_/X (sky130_fd_sc_hd__a41o_1)
+   0.59    5.04 v hold22/X (sky130_fd_sc_hd__dlygate4sd3_1)
+   0.08    5.11 ^ _0846_/Y (sky130_fd_sc_hd__clkinv_1)
+   0.00    5.11 ^ PSLVERR (out)
+           5.11   data arrival time
+
+  20.00   20.00   clock PCLK (rise edge)
+   0.00   20.00   clock network delay (propagated)
+  -0.20   19.80   clock uncertainty
+   0.00   19.80   clock reconvergence pessimism
+  -2.00   17.80   output external delay
+          17.80   data required time
+---------------------------------------------------------
+          17.80   data required time
+          -5.11   data arrival time
+---------------------------------------------------------
+          12.69   slack (MET)
+
+
+Startpoint: PADDR[6] (input port clocked by PCLK)
+Endpoint: PRDATA[1] (output port clocked by PCLK)
+Path Group: PCLK
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock PCLK (rise edge)
+   0.00    0.00   clock network delay (propagated)
+   2.00    2.00 v input external delay
+   0.00    2.00 v PADDR[6] (in)
+   0.52    2.52 v hold27/X (sky130_fd_sc_hd__dlygate4sd3_1)
+   0.48    3.00 v _0829_/X (sky130_fd_sc_hd__or4_1)
+   0.60    3.60 v hold28/X (sky130_fd_sc_hd__dlygate4sd3_1)
+   0.12    3.71 ^ _0830_/Y (sky130_fd_sc_hd__nor2_1)
+   0.56    4.27 ^ hold29/X (sky130_fd_sc_hd__dlygate4sd3_1)
+   0.21    4.48 ^ _0907_/X (sky130_fd_sc_hd__and3_1)
+   0.11    4.59 v _0910_/Y (sky130_fd_sc_hd__a222oi_1)
+   0.15    4.73 ^ _0911_/Y (sky130_fd_sc_hd__nor2_1)
+   0.00    4.73 ^ PRDATA[1] (out)
+           4.73   data arrival time
+
+  20.00   20.00   clock PCLK (rise edge)
+   0.00   20.00   clock network delay (propagated)
+  -0.20   19.80   clock uncertainty
+   0.00   19.80   clock reconvergence pessimism
+  -2.00   17.80   output external delay
+          17.80   data required time
+---------------------------------------------------------
+          17.80   data required time
+          -4.73   data arrival time
+---------------------------------------------------------
+          13.07   slack (MET)
+
+
+Startpoint: PADDR[6] (input port clocked by PCLK)
+Endpoint: PRDATA[0] (output port clocked by PCLK)
+Path Group: PCLK
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock PCLK (rise edge)
+   0.00    0.00   clock network delay (propagated)
+   2.00    2.00 v input external delay
+   0.00    2.00 v PADDR[6] (in)
+   0.52    2.52 v hold27/X (sky130_fd_sc_hd__dlygate4sd3_1)
+   0.48    3.00 v _0829_/X (sky130_fd_sc_hd__or4_1)
+   0.60    3.60 v hold28/X (sky130_fd_sc_hd__dlygate4sd3_1)
+   0.12    3.71 ^ _0830_/Y (sky130_fd_sc_hd__nor2_1)
+   0.56    4.27 ^ hold29/X (sky130_fd_sc_hd__dlygate4sd3_1)
+   0.21    4.48 ^ _0907_/X (sky130_fd_sc_hd__and3_1)
+   0.11    4.59 v _0908_/Y (sky130_fd_sc_hd__a222oi_1)
+   0.14    4.73 ^ _0909_/Y (sky130_fd_sc_hd__nor2_1)
+   0.00    4.73 ^ PRDATA[0] (out)
+           4.73   data arrival time
+
+  20.00   20.00   clock PCLK (rise edge)
+   0.00   20.00   clock network delay (propagated)
+  -0.20   19.80   clock uncertainty
+   0.00   19.80   clock reconvergence pessimism
+  -2.00   17.80   output external delay
+          17.80   data required time
+---------------------------------------------------------
+          17.80   data required time
+          -4.73   data arrival time
+---------------------------------------------------------
+          13.07   slack (MET)
+
+
+Startpoint: PADDR[6] (input port clocked by PCLK)
+Endpoint: PRDATA[4] (output port clocked by PCLK)
+Path Group: PCLK
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock PCLK (rise edge)
+   0.00    0.00   clock network delay (propagated)
+   2.00    2.00 v input external delay
+   0.00    2.00 v PADDR[6] (in)
+   0.52    2.52 v hold27/X (sky130_fd_sc_hd__dlygate4sd3_1)
+   0.48    3.00 v _0829_/X (sky130_fd_sc_hd__or4_1)
+   1.01    4.00 ^ _0843_/Y (sky130_fd_sc_hd__nor4b_1)
+   0.31    4.32 v _0917_/Y (sky130_fd_sc_hd__a22oi_1)
+   0.15    4.47 ^ _0918_/Y (sky130_fd_sc_hd__nor2_1)
+   0.00    4.47 ^ PRDATA[4] (out)
+           4.47   data arrival time
+
+  20.00   20.00   clock PCLK (rise edge)
+   0.00   20.00   clock network delay (propagated)
+  -0.20   19.80   clock uncertainty
+   0.00   19.80   clock reconvergence pessimism
+  -2.00   17.80   output external delay
+          17.80   data required time
+---------------------------------------------------------
+          17.80   data required time
+          -4.47   data arrival time
+---------------------------------------------------------
+          13.33   slack (MET)
+
+
+Startpoint: PADDR[6] (input port clocked by PCLK)
+Endpoint: PRDATA[3] (output port clocked by PCLK)
+Path Group: PCLK
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock PCLK (rise edge)
+   0.00    0.00   clock network delay (propagated)
+   2.00    2.00 v input external delay
+   0.00    2.00 v PADDR[6] (in)
+   0.52    2.52 v hold27/X (sky130_fd_sc_hd__dlygate4sd3_1)
+   0.48    3.00 v _0829_/X (sky130_fd_sc_hd__or4_1)
+   1.01    4.00 ^ _0843_/Y (sky130_fd_sc_hd__nor4b_1)
+   0.29    4.30 v _0915_/Y (sky130_fd_sc_hd__a22oi_1)
+   0.13    4.43 ^ _0916_/Y (sky130_fd_sc_hd__nor2_1)
+   0.00    4.43 ^ PRDATA[3] (out)
+           4.43   data arrival time
+
+  20.00   20.00   clock PCLK (rise edge)
+   0.00   20.00   clock network delay (propagated)
+  -0.20   19.80   clock uncertainty
+   0.00   19.80   clock reconvergence pessimism
+  -2.00   17.80   output external delay
+          17.80   data required time
+---------------------------------------------------------
+          17.80   data required time
+          -4.43   data arrival time
+---------------------------------------------------------
+          13.37   slack (MET)
+
+
+worst slack max 12.69
+tns max 0.00
+===== POST-ROUTING HOLD TIMING =====
+Startpoint: PWRITE (input port clocked by PCLK)
+Endpoint: PRDATA[6] (output port clocked by PCLK)
+Path Group: PCLK
+Path Type: min
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock PCLK (rise edge)
+   0.00    0.00   clock network delay (propagated)
+   0.00    0.00 ^ input external delay
+   0.00    0.00 ^ PWRITE (in)
+   0.03    0.03 v _0904_/Y (sky130_fd_sc_hd__nor2_1)
+   0.16    0.20 v _0921_/X (sky130_fd_sc_hd__and3_1)
+   0.00    0.20 v PRDATA[6] (out)
+           0.20   data arrival time
+
+   0.00    0.00   clock PCLK (rise edge)
+   0.00    0.00   clock network delay (propagated)
+   0.20    0.20   clock uncertainty
+   0.00    0.20   clock reconvergence pessimism
+   0.00    0.20   output external delay
+           0.20   data required time
+---------------------------------------------------------
+           0.20   data required time
+          -0.20   data arrival time
+---------------------------------------------------------
+           0.00   slack (VIOLATED)
+
+
+Startpoint: PWRITE (input port clocked by PCLK)
+Endpoint: PRDATA[7] (output port clocked by PCLK)
+Path Group: PCLK
+Path Type: min
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock PCLK (rise edge)
+   0.00    0.00   clock network delay (propagated)
+   0.00    0.00 ^ input external delay
+   0.00    0.00 ^ PWRITE (in)
+   0.03    0.03 v _0904_/Y (sky130_fd_sc_hd__nor2_1)
+   0.18    0.21 v _0922_/X (sky130_fd_sc_hd__and3_1)
+   0.00    0.21 v PRDATA[7] (out)
+           0.21   data arrival time
+
+   0.00    0.00   clock PCLK (rise edge)
+   0.00    0.00   clock network delay (propagated)
+   0.20    0.20   clock uncertainty
+   0.00    0.20   clock reconvergence pessimism
+   0.00    0.20   output external delay
+           0.20   data required time
+---------------------------------------------------------
+           0.20   data required time
+          -0.21   data arrival time
+---------------------------------------------------------
+           0.01   slack (MET)
+
+
+Startpoint: PENABLE (input port clocked by PCLK)
+Endpoint: PRDATA[3] (output port clocked by PCLK)
+Path Group: PCLK
+Path Type: min
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock PCLK (rise edge)
+   0.00    0.00   clock network delay (propagated)
+   0.00    0.00 v input external delay
+   0.00    0.00 v PENABLE (in)
+   0.16    0.16 ^ _0905_/Y (sky130_fd_sc_hd__nand3_1)
+   0.07    0.23 v _0916_/Y (sky130_fd_sc_hd__nor2_1)
+   0.00    0.23 v PRDATA[3] (out)
+           0.23   data arrival time
+
+   0.00    0.00   clock PCLK (rise edge)
+   0.00    0.00   clock network delay (propagated)
+   0.20    0.20   clock uncertainty
+   0.00    0.20   clock reconvergence pessimism
+   0.00    0.20   output external delay
+           0.20   data required time
+---------------------------------------------------------
+           0.20   data required time
+          -0.23   data arrival time
+---------------------------------------------------------
+           0.03   slack (MET)
+
+
+Startpoint: PENABLE (input port clocked by PCLK)
+Endpoint: PRDATA[5] (output port clocked by PCLK)
+Path Group: PCLK
+Path Type: min
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock PCLK (rise edge)
+   0.00    0.00   clock network delay (propagated)
+   0.00    0.00 v input external delay
+   0.00    0.00 v PENABLE (in)
+   0.16    0.16 ^ _0905_/Y (sky130_fd_sc_hd__nand3_1)
+   0.07    0.23 v _0920_/Y (sky130_fd_sc_hd__nor2_1)
+   0.00    0.23 v PRDATA[5] (out)
+           0.23   data arrival time
+
+   0.00    0.00   clock PCLK (rise edge)
+   0.00    0.00   clock network delay (propagated)
+   0.20    0.20   clock uncertainty
+   0.00    0.20   clock reconvergence pessimism
+   0.00    0.20   output external delay
+           0.20   data required time
+---------------------------------------------------------
+           0.20   data required time
+          -0.23   data arrival time
+---------------------------------------------------------
+           0.03   slack (MET)
+
+
+Startpoint: PENABLE (input port clocked by PCLK)
+Endpoint: PRDATA[1] (output port clocked by PCLK)
+Path Group: PCLK
+Path Type: min
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock PCLK (rise edge)
+   0.00    0.00   clock network delay (propagated)
+   0.00    0.00 v input external delay
+   0.00    0.00 v PENABLE (in)
+   0.16    0.16 ^ _0905_/Y (sky130_fd_sc_hd__nand3_1)
+   0.07    0.23 v _0911_/Y (sky130_fd_sc_hd__nor2_1)
+   0.00    0.23 v PRDATA[1] (out)
+           0.23   data arrival time
+
+   0.00    0.00   clock PCLK (rise edge)
+   0.00    0.00   clock network delay (propagated)
+   0.20    0.20   clock uncertainty
+   0.00    0.20   clock reconvergence pessimism
+   0.00    0.20   output external delay
+           0.20   data required time
+---------------------------------------------------------
+           0.20   data required time
+          -0.23   data arrival time
+---------------------------------------------------------
+           0.03   slack (MET)
+
+
+worst slack min -0.00
+tns min -0.00
+===== ELECTRICAL CONSTRAINT CHECK =====
+max slew
+
+Pin                                    Limit    Slew   Slack
+------------------------------------------------------------
+_1814_/Q                                1.50    2.42   -0.92 (VIOLATED)
+_1295_/S0                               1.50    2.42   -0.92 (VIOLATED)
+_1271_/S0                               1.50    2.42   -0.92 (VIOLATED)
+_1287_/S0                               1.50    2.42   -0.92 (VIOLATED)
+_1297_/S0                               1.50    2.42   -0.92 (VIOLATED)
+_1273_/S0                               1.50    2.42   -0.92 (VIOLATED)
+_1289_/S0                               1.50    2.42   -0.92 (VIOLATED)
+_1263_/S0                               1.50    2.42   -0.92 (VIOLATED)
+_1303_/S0                               1.50    2.42   -0.92 (VIOLATED)
+_1305_/S0                               1.50    2.42   -0.92 (VIOLATED)
+_1265_/S0                               1.50    2.42   -0.92 (VIOLATED)
+_1288_/S0                               1.50    2.42   -0.92 (VIOLATED)
+_1304_/S0                               1.50    2.42   -0.92 (VIOLATED)
+_1286_/S0                               1.50    2.42   -0.92 (VIOLATED)
+_1272_/S0                               1.50    2.42   -0.92 (VIOLATED)
+_1311_/S0                               1.50    2.42   -0.92 (VIOLATED)
+_1319_/S0                               1.50    2.42   -0.92 (VIOLATED)
+_1279_/S0                               1.50    2.42   -0.92 (VIOLATED)
+_1321_/S0                               1.50    2.42   -0.92 (VIOLATED)
+_1296_/S0                               1.50    2.42   -0.92 (VIOLATED)
+_1313_/S0                               1.50    2.42   -0.92 (VIOLATED)
+_1281_/S0                               1.50    2.42   -0.92 (VIOLATED)
+_1294_/S0                               1.50    2.42   -0.92 (VIOLATED)
+_1320_/S0                               1.50    2.42   -0.92 (VIOLATED)
+_1280_/S0                               1.50    2.42   -0.92 (VIOLATED)
+_1302_/S0                               1.50    2.42   -0.92 (VIOLATED)
+_1312_/S0                               1.50    2.42   -0.92 (VIOLATED)
+_1158_/B                                1.50    2.42   -0.92 (VIOLATED)
+_1159_/A1                               1.50    2.42   -0.92 (VIOLATED)
+_1318_/S0                               1.50    2.42   -0.92 (VIOLATED)
+_1270_/S0                               1.50    2.42   -0.92 (VIOLATED)
+_1278_/S0                               1.50    2.42   -0.92 (VIOLATED)
+_1310_/S0                               1.50    2.42   -0.92 (VIOLATED)
+_1264_/S0                               1.50    2.42   -0.92 (VIOLATED)
+_1262_/S0                               1.50    2.42   -0.92 (VIOLATED)
+_1156_/A1                               1.50    2.42   -0.92 (VIOLATED)
+_1157_/A1                               1.50    2.42   -0.92 (VIOLATED)
+_1769_/Q                                1.50    2.37   -0.88 (VIOLATED)
+_1433_/S0                               1.50    2.37   -0.87 (VIOLATED)
+_1425_/S0                               1.50    2.37   -0.87 (VIOLATED)
+_1473_/S0                               1.50    2.37   -0.87 (VIOLATED)
+_1449_/S0                               1.50    2.37   -0.87 (VIOLATED)
+_1465_/S0                               1.50    2.37   -0.87 (VIOLATED)
+_1441_/S0                               1.50    2.37   -0.87 (VIOLATED)
+_1481_/S0                               1.50    2.37   -0.87 (VIOLATED)
+_1457_/S0                               1.50    2.37   -0.87 (VIOLATED)
+_1459_/S0                               1.50    2.37   -0.87 (VIOLATED)
+_1483_/S0                               1.50    2.37   -0.87 (VIOLATED)
+_1443_/S0                               1.50    2.37   -0.87 (VIOLATED)
+_1468_/S0                               1.50    2.37   -0.87 (VIOLATED)
+_1460_/S0                               1.50    2.37   -0.87 (VIOLATED)
+_1444_/S0                               1.50    2.37   -0.87 (VIOLATED)
+_1484_/S0                               1.50    2.37   -0.87 (VIOLATED)
+_1482_/S0                               1.50    2.37   -0.87 (VIOLATED)
+_1458_/S0                               1.50    2.37   -0.87 (VIOLATED)
+_1452_/S0                               1.50    2.37   -0.87 (VIOLATED)
+_1442_/S0                               1.50    2.37   -0.87 (VIOLATED)
+_1466_/S0                               1.50    2.37   -0.87 (VIOLATED)
+_1450_/S0                               1.50    2.37   -0.87 (VIOLATED)
+_1476_/S0                               1.50    2.37   -0.87 (VIOLATED)
+_1474_/S0                               1.50    2.37   -0.87 (VIOLATED)
+_1426_/S0                               1.50    2.37   -0.87 (VIOLATED)
+_1467_/S0                               1.50    2.37   -0.87 (VIOLATED)
+_1475_/S0                               1.50    2.37   -0.87 (VIOLATED)
+_1451_/S0                               1.50    2.37   -0.87 (VIOLATED)
+_1427_/S0                               1.50    2.37   -0.87 (VIOLATED)
+_1435_/S0                               1.50    2.37   -0.87 (VIOLATED)
+_1078_/B                                1.50    2.37   -0.87 (VIOLATED)
+_1434_/S0                               1.50    2.37   -0.87 (VIOLATED)
+_1436_/S0                               1.50    2.37   -0.87 (VIOLATED)
+_1428_/S0                               1.50    2.37   -0.87 (VIOLATED)
+_1079_/A1                               1.50    2.37   -0.87 (VIOLATED)
+_1076_/A1                               1.50    2.37   -0.87 (VIOLATED)
+_1077_/A1                               1.50    2.37   -0.87 (VIOLATED)
+_0820_/Y                                1.49    2.08   -0.59 (VIOLATED)
+_1576_/A                                1.50    2.08   -0.58 (VIOLATED)
+_1570_/A                                1.50    2.08   -0.58 (VIOLATED)
+_1574_/A                                1.50    2.08   -0.58 (VIOLATED)
+_1591_/A                                1.50    2.08   -0.58 (VIOLATED)
+_1582_/A                                1.50    2.08   -0.58 (VIOLATED)
+_1603_/B1                               1.50    2.08   -0.58 (VIOLATED)
+_1613_/A                                1.50    2.08   -0.58 (VIOLATED)
+_1584_/A                                1.50    2.08   -0.58 (VIOLATED)
+_1580_/A                                1.50    2.08   -0.58 (VIOLATED)
+_1616_/A                                1.50    2.08   -0.58 (VIOLATED)
+_1610_/B1                               1.50    2.08   -0.58 (VIOLATED)
+_1542_/C1                               1.50    2.08   -0.58 (VIOLATED)
+_0888_/A1                               1.50    2.08   -0.58 (VIOLATED)
+_1620_/C1                               1.50    2.08   -0.58 (VIOLATED)
+_1626_/A                                1.50    2.08   -0.58 (VIOLATED)
+_1623_/A                                1.50    2.08   -0.58 (VIOLATED)
+_1596_/B1                               1.50    2.08   -0.58 (VIOLATED)
+_1197_/B1                               1.50    2.08   -0.58 (VIOLATED)
+_1572_/A                                1.50    2.08   -0.58 (VIOLATED)
+_1182_/A                                1.50    2.08   -0.58 (VIOLATED)
+_1316_/B1                               1.50    2.08   -0.58 (VIOLATED)
+_1268_/B1                               1.50    2.08   -0.58 (VIOLATED)
+_1284_/B1                               1.50    2.08   -0.58 (VIOLATED)
+_1308_/B1                               1.50    2.08   -0.58 (VIOLATED)
+_1606_/A                                1.50    2.08   -0.58 (VIOLATED)
+_1324_/B1                               1.50    2.08   -0.58 (VIOLATED)
+_1363_/A                                1.50    2.08   -0.58 (VIOLATED)
+_1371_/A                                1.50    2.08   -0.58 (VIOLATED)
+_1487_/B1                               1.50    2.08   -0.58 (VIOLATED)
+_1367_/A                                1.50    2.08   -0.58 (VIOLATED)
+_1463_/B1                               1.50    2.08   -0.58 (VIOLATED)
+_1471_/B1                               1.50    2.08   -0.58 (VIOLATED)
+_1578_/A                                1.50    2.08   -0.58 (VIOLATED)
+_1165_/A                                1.50    2.08   -0.58 (VIOLATED)
+_1374_/A                                1.50    2.08   -0.58 (VIOLATED)
+_1292_/B1                               1.50    2.08   -0.58 (VIOLATED)
+_1276_/B1                               1.50    2.08   -0.58 (VIOLATED)
+_1300_/B1                               1.50    2.08   -0.58 (VIOLATED)
+_1160_/A                                1.50    2.08   -0.58 (VIOLATED)
+_0987_/A                                1.50    2.08   -0.58 (VIOLATED)
+_1479_/B1                               1.50    2.08   -0.58 (VIOLATED)
+_1431_/B1                               1.50    2.08   -0.58 (VIOLATED)
+_1439_/B1                               1.50    2.08   -0.58 (VIOLATED)
+_1455_/B1                               1.50    2.08   -0.58 (VIOLATED)
+_1447_/B1                               1.50    2.08   -0.58 (VIOLATED)
+_0985_/A                                1.50    2.08   -0.58 (VIOLATED)
+_1359_/A                                1.50    2.08   -0.58 (VIOLATED)
+_1531_/B1                               1.50    2.08   -0.58 (VIOLATED)
+_1355_/A                                1.50    2.08   -0.58 (VIOLATED)
+_1351_/A                                1.50    2.08   -0.58 (VIOLATED)
+_1249_/A                                1.50    2.08   -0.58 (VIOLATED)
+_0866_/A                                1.50    2.08   -0.58 (VIOLATED)
+_0869_/A1                               1.50    2.08   -0.58 (VIOLATED)
+_1095_/B1                               1.50    2.08   -0.58 (VIOLATED)
+_1118_/A                                1.50    2.08   -0.58 (VIOLATED)
+_1347_/A                                1.50    2.08   -0.58 (VIOLATED)
+_1113_/A                                1.50    2.08   -0.58 (VIOLATED)
+_0865_/B1                               1.50    2.08   -0.58 (VIOLATED)
+_0862_/B1                               1.50    2.08   -0.58 (VIOLATED)
+_1090_/B1                               1.50    2.08   -0.58 (VIOLATED)
+_1099_/A                                1.50    2.08   -0.58 (VIOLATED)
+_1087_/A                                1.50    2.08   -0.58 (VIOLATED)
+_1254_/A                                1.50    2.08   -0.58 (VIOLATED)
+_1085_/A                                1.50    2.08   -0.58 (VIOLATED)
+_1176_/A                                1.50    2.08   -0.58 (VIOLATED)
+_1173_/A                                1.50    2.08   -0.58 (VIOLATED)
+_0898_/C1                               1.50    2.08   -0.58 (VIOLATED)
+_1170_/B1                               1.50    2.08   -0.58 (VIOLATED)
+_1167_/A                                1.50    2.08   -0.58 (VIOLATED)
+_1080_/A                                1.50    2.08   -0.58 (VIOLATED)
+_1770_/Q                                1.50    1.88   -0.39 (VIOLATED)
+_1481_/S1                               1.50    1.88   -0.38 (VIOLATED)
+_1459_/S1                               1.50    1.88   -0.38 (VIOLATED)
+_1457_/S1                               1.50    1.88   -0.38 (VIOLATED)
+_1441_/S1                               1.50    1.88   -0.38 (VIOLATED)
+_1433_/S1                               1.50    1.88   -0.38 (VIOLATED)
+_1473_/S1                               1.50    1.88   -0.38 (VIOLATED)
+_1465_/S1                               1.50    1.88   -0.38 (VIOLATED)
+_1449_/S1                               1.50    1.88   -0.38 (VIOLATED)
+_1467_/S1                               1.50    1.88   -0.38 (VIOLATED)
+_1475_/S1                               1.50    1.88   -0.38 (VIOLATED)
+_1451_/S1                               1.50    1.88   -0.38 (VIOLATED)
+_1427_/S1                               1.50    1.88   -0.38 (VIOLATED)
+_1425_/S1                               1.50    1.88   -0.38 (VIOLATED)
+_1435_/S1                               1.50    1.88   -0.38 (VIOLATED)
+_1460_/S1                               1.50    1.88   -0.38 (VIOLATED)
+_1483_/S1                               1.50    1.88   -0.38 (VIOLATED)
+_1443_/S1                               1.50    1.88   -0.38 (VIOLATED)
+_1444_/S1                               1.50    1.88   -0.38 (VIOLATED)
+_1468_/S1                               1.50    1.88   -0.38 (VIOLATED)
+_1452_/S1                               1.50    1.88   -0.38 (VIOLATED)
+_1434_/S1                               1.50    1.88   -0.38 (VIOLATED)
+_1436_/S1                               1.50    1.88   -0.38 (VIOLATED)
+_1484_/S1                               1.50    1.88   -0.38 (VIOLATED)
+_1458_/S1                               1.50    1.88   -0.38 (VIOLATED)
+_1482_/S1                               1.50    1.88   -0.38 (VIOLATED)
+_1442_/S1                               1.50    1.88   -0.38 (VIOLATED)
+_1466_/S1                               1.50    1.88   -0.38 (VIOLATED)
+_1428_/S1                               1.50    1.88   -0.38 (VIOLATED)
+_1450_/S1                               1.50    1.88   -0.38 (VIOLATED)
+_1474_/S1                               1.50    1.88   -0.38 (VIOLATED)
+_1476_/S1                               1.50    1.88   -0.38 (VIOLATED)
+_1426_/S1                               1.50    1.88   -0.38 (VIOLATED)
+_1078_/A                                1.50    1.88   -0.38 (VIOLATED)
+_1079_/B1                               1.50    1.88   -0.38 (VIOLATED)
+_1815_/Q                                1.50    1.83   -0.33 (VIOLATED)
+_1303_/S1                               1.50    1.83   -0.33 (VIOLATED)
+_1263_/S1                               1.50    1.83   -0.33 (VIOLATED)
+_1287_/S1                               1.50    1.83   -0.33 (VIOLATED)
+_1271_/S1                               1.50    1.83   -0.33 (VIOLATED)
+_1295_/S1                               1.50    1.83   -0.33 (VIOLATED)
+_1297_/S1                               1.50    1.83   -0.33 (VIOLATED)
+_1273_/S1                               1.50    1.83   -0.33 (VIOLATED)
+_1289_/S1                               1.50    1.83   -0.33 (VIOLATED)
+_1265_/S1                               1.50    1.83   -0.33 (VIOLATED)
+_1305_/S1                               1.50    1.83   -0.33 (VIOLATED)
+_1311_/S1                               1.50    1.83   -0.33 (VIOLATED)
+_1319_/S1                               1.50    1.83   -0.33 (VIOLATED)
+_1279_/S1                               1.50    1.83   -0.33 (VIOLATED)
+_1321_/S1                               1.50    1.83   -0.33 (VIOLATED)
+_1313_/S1                               1.50    1.83   -0.33 (VIOLATED)
+_1281_/S1                               1.50    1.83   -0.33 (VIOLATED)
+_1320_/S1                               1.50    1.83   -0.33 (VIOLATED)
+_1304_/S1                               1.50    1.83   -0.33 (VIOLATED)
+_1288_/S1                               1.50    1.83   -0.33 (VIOLATED)
+_1286_/S1                               1.50    1.83   -0.33 (VIOLATED)
+_1272_/S1                               1.50    1.83   -0.33 (VIOLATED)
+_1310_/S1                               1.50    1.83   -0.33 (VIOLATED)
+_1278_/S1                               1.50    1.83   -0.33 (VIOLATED)
+_1318_/S1                               1.50    1.83   -0.33 (VIOLATED)
+_1302_/S1                               1.50    1.83   -0.33 (VIOLATED)
+_1280_/S1                               1.50    1.83   -0.33 (VIOLATED)
+_1312_/S1                               1.50    1.83   -0.33 (VIOLATED)
+_1262_/S1                               1.50    1.83   -0.33 (VIOLATED)
+_1264_/S1                               1.50    1.83   -0.33 (VIOLATED)
+_1270_/S1                               1.50    1.83   -0.33 (VIOLATED)
+_1294_/S1                               1.50    1.83   -0.33 (VIOLATED)
+_1296_/S1                               1.50    1.83   -0.33 (VIOLATED)
+_1158_/A                                1.50    1.83   -0.33 (VIOLATED)
+_1159_/B1                               1.50    1.83   -0.33 (VIOLATED)
+_0928_/Y                                1.49    1.62   -0.13 (VIOLATED)
+_1166_/B                                1.50    1.62   -0.12 (VIOLATED)
+_1168_/A_N                              1.50    1.62   -0.12 (VIOLATED)
+_1375_/C                                1.50    1.62   -0.12 (VIOLATED)
+_1171_/D                                1.50    1.62   -0.12 (VIOLATED)
+_0954_/A                                1.50    1.62   -0.12 (VIOLATED)
+_1138_/A                                1.50    1.62   -0.12 (VIOLATED)
+_1169_/B1                               1.50    1.62   -0.12 (VIOLATED)
+_1415_/A                                1.50    1.62   -0.12 (VIOLATED)
+_0929_/C                                1.50    1.62   -0.12 (VIOLATED)
+_1213_/B                                1.50    1.62   -0.12 (VIOLATED)
+_1627_/B                                1.50    1.62   -0.12 (VIOLATED)
+_1067_/B                                1.50    1.62   -0.12 (VIOLATED)
+_1230_/A                                1.50    1.62   -0.12 (VIOLATED)
+_1129_/A                                1.50    1.62   -0.12 (VIOLATED)
+_1120_/A                                1.50    1.62   -0.12 (VIOLATED)
+_1325_/C                                1.50    1.62   -0.12 (VIOLATED)
+_1334_/C                                1.50    1.62   -0.12 (VIOLATED)
+_0965_/C                                1.50    1.62   -0.12 (VIOLATED)
+_1177_/B                                1.50    1.62   -0.12 (VIOLATED)
+_1384_/Y                                1.49    1.53   -0.04 (VIOLATED)
+_1412_/B                                1.50    1.53   -0.03 (VIOLATED)
+_1414_/A                                1.50    1.53   -0.03 (VIOLATED)
+_1409_/A                                1.50    1.53   -0.03 (VIOLATED)
+_1405_/B1                               1.50    1.53   -0.03 (VIOLATED)
+_1404_/A                                1.50    1.53   -0.03 (VIOLATED)
+_1400_/B1                               1.50    1.53   -0.03 (VIOLATED)
+_1399_/A                                1.50    1.53   -0.03 (VIOLATED)
+_1396_/A                                1.50    1.53   -0.03 (VIOLATED)
+_1394_/A                                1.50    1.53   -0.03 (VIOLATED)
+_1385_/B                                1.50    1.53   -0.03 (VIOLATED)
+_1387_/A                                1.50    1.53   -0.03 (VIOLATED)
+_1389_/B                                1.50    1.53   -0.03 (VIOLATED)
+_1391_/A                                1.50    1.53   -0.03 (VIOLATED)
+
+max capacitance
+
+Pin                                    Limit     Cap   Slack
+------------------------------------------------------------
+_1814_/Q                                0.16    0.26   -0.10 (VIOLATED)
+
+_1769_/Q                                0.16    0.26   -0.10 (VIOLATED)
+
+_0820_/Y                                0.19    0.29   -0.09 (VIOLATED)
+
+_1770_/Q                                0.16    0.20   -0.04 (VIOLATED)
+
+_1815_/Q                                0.16    0.20   -0.04 (VIOLATED)
+
+_0928_/Y                                0.07    0.07   -0.01 (VIOLATED)
+
+_1384_/Y                                0.05    0.05   -0.00 (VIOLATED)
+
+===== POST-ROUTING STA COMPLETED =====

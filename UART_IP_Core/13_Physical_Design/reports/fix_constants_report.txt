@@ -1,0 +1,58 @@
+OpenROAD 26Q4-4911-gb6acd764df 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+Constant-zero port: PRDATA[9] Direction: OUTPUT
+Constant-zero port: PRDATA[8] Direction: OUTPUT
+Constant-zero port: PRDATA[31] Direction: OUTPUT
+Constant-zero port: PRDATA[30] Direction: OUTPUT
+Constant-zero port: PRDATA[29] Direction: OUTPUT
+Constant-zero port: PRDATA[28] Direction: OUTPUT
+Constant-zero port: PRDATA[27] Direction: OUTPUT
+Constant-zero port: PRDATA[26] Direction: OUTPUT
+Constant-zero port: PRDATA[25] Direction: OUTPUT
+Constant-zero port: PRDATA[24] Direction: OUTPUT
+Constant-zero port: PRDATA[23] Direction: OUTPUT
+Constant-zero port: PRDATA[22] Direction: OUTPUT
+Constant-zero port: PRDATA[21] Direction: OUTPUT
+Constant-zero port: PRDATA[20] Direction: OUTPUT
+Constant-zero port: PRDATA[19] Direction: OUTPUT
+Constant-zero port: PRDATA[18] Direction: OUTPUT
+Constant-zero port: PRDATA[17] Direction: OUTPUT
+Constant-zero port: PRDATA[16] Direction: OUTPUT
+Constant-zero port: PRDATA[15] Direction: OUTPUT
+Constant-zero port: PRDATA[14] Direction: OUTPUT
+Constant-zero port: PRDATA[13] Direction: OUTPUT
+Constant-zero port: PRDATA[12] Direction: OUTPUT
+Constant-zero port: PRDATA[11] Direction: OUTPUT
+Constant-zero port: PRDATA[10] Direction: OUTPUT
+[INFO DPL-0006] Core area: 39640.52 um^2
+[INFO DPL-0007] Movable instances area: 16353.18 um^2
+[INFO DPL-0008] Fixed instances area within core: 656.88 um^2
+[INFO DPL-0009] Utilization: 42.9%
+[INFO DPL-0005] Diamond search max displacement: +/- 500 sites horizontally, +/- 100 rows vertically.
+[INFO DPL-1102] Legalizing using negotiation legalizer.
+[INFO DPL-1103] Negotiation base search window: +/-20 sites horizontally, +/-5 rows vertically 
+	Automatic search window extension enabled.
+	Search window extendable up to the max displacement cap of +/-500 sites, +/-100 rows near walls.
+[INFO DPL-1104] NegotiationLegalizer DRC penalty: 5.
+[INFO DPL-0392] Negotiation cell height distribution (1 unique row-count(s)):
+[INFO DPL-0393]   height 1 row(s): 1916 cells
+          |      Total |  Illegal |  Illegal
+Iteration | Violations |    Cells |    Sites
+---------------------------------------------
+        0 |          0 |         0 |         0
+Negotiation phase 1 converged at iteration 0.
+[INFO DPL-0500] Runtime: 0.02s
+Detailed Placement Analysis
+---------------------------------
+legalizer            negotiation
+total moves                  39
+total displacement          4.0 u
+average displacement        0.0 u
+max displacement            4.0 u
+original HPWL           26496.8 u
+legalized HPWL          26496.1 u
+delta HPWL                    0 %
+
+===== CONSTANT NET CORRECTION COMPLETED =====

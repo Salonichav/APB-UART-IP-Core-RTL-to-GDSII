@@ -1,0 +1,91 @@
+OpenROAD 26Q4-4911-gb6acd764df 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+Iteration |   Area    | Resized | Buffers | Nets repaired | Remaining
+---------------------------------------------------------------------
+        0 |     +0.0% |       0 |       0 |             0 |      1438
+    final |     +1.1% |       7 |      10 |             7 |         0
+---------------------------------------------------------------------
+[INFO RSZ-0034] Found 8 slew violations.
+[INFO RSZ-0035] Found 1 fanout violations.
+[INFO RSZ-0039] Resized 7 instances.
+[INFO RSZ-0038] Inserted 10 buffers in 7 nets.
+[INFO RSZ-0504] Runtime: 0.19s
+[INFO DPL-0006] Core area: 39640.52 um^2
+[INFO DPL-0007] Movable instances area: 16545.87 um^2
+[INFO DPL-0008] Fixed instances area within core: 656.88 um^2
+[INFO DPL-0009] Utilization: 43.4%
+[INFO DPL-0005] Diamond search max displacement: +/- 500 sites horizontally, +/- 100 rows vertically.
+[INFO DPL-1102] Legalizing using negotiation legalizer.
+[INFO DPL-1103] Negotiation base search window: +/-20 sites horizontally, +/-5 rows vertically 
+	Automatic search window extension enabled.
+	Search window extendable up to the max displacement cap of +/-500 sites, +/-100 rows near walls.
+[INFO DPL-1104] NegotiationLegalizer DRC penalty: 5.
+[INFO DPL-0392] Negotiation cell height distribution (1 unique row-count(s)):
+[INFO DPL-0393]   height 1 row(s): 1926 cells
+          |      Total |  Illegal |  Illegal
+Iteration | Violations |    Cells |    Sites
+---------------------------------------------
+        0 |         68 |         6 |        62
+        1 |          0 |         0 |         0
+Negotiation phase 1 converged at iteration 1.
+[INFO DPL-0500] Runtime: 0.01s
+Detailed Placement Analysis
+---------------------------------
+legalizer            negotiation
+total moves                 357
+total displacement         68.0 u
+average displacement        0.0 u
+max displacement           10.9 u
+original HPWL           27067.2 u
+legalized HPWL          27104.9 u
+delta HPWL                    0 %
+
+[INFO RSZ-0100] Repair move sequence: UnbufferMove SizeUpMove SwapPinsMove BufferMove CloneMove SplitLoadMove 
+[INFO RSZ-0098] No setup violations found
+[INFO RSZ-0505] Runtime: 0.18s
+[INFO RSZ-0046] Found 31 endpoints with hold violations.
+Iteration | Resized | Buffers | Cloned Gates |   Area   |   WNS   |   TNS   | Endpoint
+--------------------------------------------------------------------------------------
+        0 |       0 |       0 |            0 |    +0.0% |  -0.544 | -10.108 | _1978_/D
+    final |       0 |       7 |            0 |    +0.4% |   0.052 |   0.000 | _1819_/D
+--------------------------------------------------------------------------------------
+[INFO RSZ-0032] Inserted 7 hold buffers.
+[INFO RSZ-0506] Runtime: 0.13s
+[INFO DPL-0006] Core area: 39640.52 um^2
+[INFO DPL-0007] Movable instances area: 16615.94 um^2
+[INFO DPL-0008] Fixed instances area within core: 656.88 um^2
+[INFO DPL-0009] Utilization: 43.6%
+[INFO DPL-0005] Diamond search max displacement: +/- 500 sites horizontally, +/- 100 rows vertically.
+[INFO DPL-1102] Legalizing using negotiation legalizer.
+[INFO DPL-1103] Negotiation base search window: +/-20 sites horizontally, +/-5 rows vertically 
+	Automatic search window extension enabled.
+	Search window extendable up to the max displacement cap of +/-500 sites, +/-100 rows near walls.
+[INFO DPL-1104] NegotiationLegalizer DRC penalty: 5.
+[INFO DPL-0392] Negotiation cell height distribution (1 unique row-count(s)):
+[INFO DPL-0393]   height 1 row(s): 1933 cells
+          |      Total |  Illegal |  Illegal
+Iteration | Violations |    Cells |    Sites
+---------------------------------------------
+        0 |         58 |        16 |        42
+        1 |         30 |         6 |        24
+        2 |         10 |         2 |         8
+        3 |          6 |         2 |         4
+        4 |          0 |         0 |         0
+Negotiation phase 1 converged at iteration 4.
+[INFO DPL-0500] Runtime: 0.01s
+Detailed Placement Analysis
+---------------------------------
+legalizer            negotiation
+total moves                 161
+total displacement         73.1 u
+average displacement        0.0 u
+max displacement           16.4 u
+original HPWL           27143.9 u
+legalized HPWL          27197.7 u
+delta HPWL                    0 %
+
+worst slack max 13.0682
+worst slack min 0.0548
+===== ELECTRICAL OPTIMIZATION COMPLETED =====

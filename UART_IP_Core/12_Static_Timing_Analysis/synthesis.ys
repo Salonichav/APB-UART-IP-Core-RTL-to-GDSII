@@ -1,0 +1,16 @@
+
+read_verilog -sv /content/design.sv
+
+hierarchy -check -top uart_ip_core
+
+synth -top uart_ip_core -flatten
+
+dfflibmap -liberty /content/sky130.lib
+
+abc -liberty /content/sky130.lib
+
+clean
+
+stat -liberty /content/sky130.lib
+
+write_verilog -noattr -noexpr /content/uart_mapped.v

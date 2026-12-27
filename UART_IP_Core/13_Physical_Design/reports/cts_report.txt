@@ -1,0 +1,213 @@
+OpenROAD 26Q4-4911-gb6acd764df 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO CTS-0050] Root buffer is sky130_fd_sc_hd__clkbuf_4.
+[INFO CTS-0051] Sink buffer is sky130_fd_sc_hd__clkbuf_4.
+[INFO CTS-0052] The following clock buffers will be used for CTS:
+                    sky130_fd_sc_hd__clkbuf_1
+                    sky130_fd_sc_hd__clkbuf_2
+                    sky130_fd_sc_hd__clkbuf_4
+[INFO CTS-0049] Characterization buffer is sky130_fd_sc_hd__clkbuf_4.
+[INFO CTS-0007] Net "PCLK" found for clock "PCLK".
+[INFO CTS-0010]  Clock net "PCLK" has 378 sinks.
+[INFO CTS-0008] TritonCTS found 1 clock nets.
+[INFO CTS-0097] Characterization used 3 buffer(s) types.
+[INFO CTS-0201] 0 blockages from hard placement blockages and placed macros will be used.
+[INFO CTS-0027] Generating H-Tree topology for net PCLK.
+[INFO CTS-0028]  Total number of sinks: 378.
+[INFO CTS-0090]  Sinks will be clustered based on buffer max cap.
+[INFO CTS-0030]  Number of static layers: 0.
+[INFO CTS-0020]  Wire segment unit: 13600  dbu (13 um).
+[INFO CTS-0206] Best clustering solution was found from max clustering size of 5 and max clustering diameter of 35.
+[INFO CTS-0019]  Total number of sinks after clustering: 89.
+[INFO CTS-0024]  Normalized sink region: [(0.865074, 1.35221), (13.0585, 15)].
+[INFO CTS-0025]     Width:  12.1934.
+[INFO CTS-0026]     Height: 13.6478.
+ Level 1
+    Direction: Vertical
+    Sinks per sub-region: 45
+    Sub-region size: 12.1934 X 6.8239
+[INFO CTS-0034]     Segment length (rounded): 4.
+ Level 2
+    Direction: Horizontal
+    Sinks per sub-region: 23
+    Sub-region size: 6.0967 X 6.8239
+[INFO CTS-0034]     Segment length (rounded): 4.
+ Level 3
+    Direction: Vertical
+    Sinks per sub-region: 12
+    Sub-region size: 6.0967 X 3.4119
+[INFO CTS-0034]     Segment length (rounded): 1.
+[INFO CTS-0038]  Stop criterion found. Sink region hpwl is smaller than max wirelength (1911.535 um) and max number of sinks is 15.
+[INFO CTS-0035]  Number of sinks covered: 89.
+[INFO CTS-0018]     Created 98 clock buffers.
+[INFO CTS-0012]     Minimum number of buffers in the clock path: 3.
+[INFO CTS-0013]     Maximum number of buffers in the clock path: 3.
+[INFO CTS-0015]     Created 98 clock nets.
+[INFO CTS-0016]     Fanout distribution for the current clock = 2:1, 3:4, 4:56, 5:28, 9:2, 10:1, 11:2, 12:1, 13:1, 14:1..
+[INFO CTS-0017]     Max level of the clock tree: 3.
+[INFO CTS-0098] Clock net "PCLK"
+[INFO CTS-0099]  Sinks 435
+[INFO CTS-0100]  Leaf buffers 89
+[INFO CTS-0101]  Average sink wire length 233.20 um
+[INFO CTS-0102]  Path depth 2 - 3
+[INFO CTS-0207]  Dummy loads inserted 57
+[INFO CTS-0500] Runtime: 1.70s
+[INFO DPL-0006] Core area: 39640.52 um^2
+[INFO DPL-0007] Movable instances area: 16049.14 um^2
+[INFO DPL-0008] Fixed instances area within core: 656.88 um^2
+[INFO DPL-0009] Utilization: 42.1%
+[INFO DPL-0005] Diamond search max displacement: +/- 500 sites horizontally, +/- 100 rows vertically.
+[INFO DPL-1102] Legalizing using negotiation legalizer.
+[INFO DPL-1103] Negotiation base search window: +/-20 sites horizontally, +/-5 rows vertically 
+	Automatic search window extension enabled.
+	Search window extendable up to the max displacement cap of +/-500 sites, +/-100 rows near walls.
+[INFO DPL-1104] NegotiationLegalizer DRC penalty: 5.
+[INFO DPL-0392] Negotiation cell height distribution (1 unique row-count(s)):
+[INFO DPL-0393]   height 1 row(s): 1886 cells
+          |      Total |  Illegal |  Illegal
+Iteration | Violations |    Cells |    Sites
+---------------------------------------------
+        0 |        186 |        38 |       148
+        1 |          0 |         0 |         0
+Negotiation phase 1 converged at iteration 1.
+[INFO DPL-0500] Runtime: 0.02s
+Detailed Placement Analysis
+---------------------------------
+legalizer            negotiation
+total moves                1344
+total displacement        605.3 u
+average displacement        0.3 u
+max displacement           13.2 u
+original HPWL           25383.4 u
+legalized HPWL          25551.1 u
+delta HPWL                    1 %
+
+[INFO RSZ-0100] Repair move sequence: UnbufferMove SizeUpMove SwapPinsMove BufferMove CloneMove SplitLoadMove 
+[INFO RSZ-0098] No setup violations found
+[INFO RSZ-0505] Runtime: 0.17s
+[INFO RSZ-0046] Found 200 endpoints with hold violations.
+Iteration | Resized | Buffers | Cloned Gates |   Area   |   WNS   |   TNS   | Endpoint
+--------------------------------------------------------------------------------------
+        0 |       0 |       0 |            0 |    +0.0% |  -0.947 | -156.388 | _2023_/D
+    final |       1 |      29 |            0 |    +1.8% |   0.003 |   0.000 | PRDATA[6]
+--------------------------------------------------------------------------------------
+[INFO RSZ-0132] Resized 1 instances.
+[INFO RSZ-0032] Inserted 29 hold buffers.
+[INFO RSZ-0506] Runtime: 0.47s
+[INFO DPL-0006] Core area: 39640.52 um^2
+[INFO DPL-0007] Movable instances area: 16349.43 um^2
+[INFO DPL-0008] Fixed instances area within core: 656.88 um^2
+[INFO DPL-0009] Utilization: 42.9%
+[INFO DPL-0005] Diamond search max displacement: +/- 500 sites horizontally, +/- 100 rows vertically.
+[INFO DPL-1102] Legalizing using negotiation legalizer.
+[INFO DPL-1103] Negotiation base search window: +/-20 sites horizontally, +/-5 rows vertically 
+	Automatic search window extension enabled.
+	Search window extendable up to the max displacement cap of +/-500 sites, +/-100 rows near walls.
+[INFO DPL-1104] NegotiationLegalizer DRC penalty: 5.
+[INFO DPL-0392] Negotiation cell height distribution (1 unique row-count(s)):
+[INFO DPL-0393]   height 1 row(s): 1915 cells
+          |      Total |  Illegal |  Illegal
+Iteration | Violations |    Cells |    Sites
+---------------------------------------------
+        0 |         66 |        12 |        54
+        1 |          4 |         2 |         2
+        2 |          0 |         0 |         0
+Negotiation phase 1 converged at iteration 2.
+[INFO DPL-0500] Runtime: 0.01s
+Detailed Placement Analysis
+---------------------------------
+legalizer            negotiation
+total moves                 384
+total displacement        118.8 u
+average displacement        0.1 u
+max displacement            7.3 u
+original HPWL           26248.4 u
+legalized HPWL          26318.4 u
+delta HPWL                    0 %
+
+===== CLOCK TREE REPORT =====
+Total number of Clock Roots: 1.
+Total number of Buffers Inserted: 98.
+Total number of Clock Subnets: 98.
+Total number of Sinks: 378.
+Cells used:
+  sky130_fd_sc_hd__clkbuf_4: 98
+Dummys used:
+  sky130_fd_sc_hd__bufinv_16: 2
+  sky130_fd_sc_hd__clkbuf_1: 45
+  sky130_fd_sc_hd__clkbuf_4: 1
+  sky130_fd_sc_hd__clkinv_1: 4
+  sky130_fd_sc_hd__clkinv_2: 1
+  sky130_fd_sc_hd__clkinv_4: 2
+  sky130_fd_sc_hd__clkinvlp_4: 1
+  sky130_fd_sc_hd__inv_2: 1
+===== POST-CTS SETUP TIMING =====
+Startpoint: PADDR[6] (input port clocked by PCLK)
+Endpoint: PSLVERR (output port clocked by PCLK)
+Path Group: PCLK
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock PCLK (rise edge)
+   0.00    0.00   clock network delay (propagated)
+   2.00    2.00 v input external delay
+   0.00    2.00 v PADDR[6] (in)
+   0.52    2.52 v hold27/X (sky130_fd_sc_hd__dlygate4sd3_1)
+   0.47    2.99 v _0829_/X (sky130_fd_sc_hd__or4_1)
+   0.99    3.99 ^ _0843_/Y (sky130_fd_sc_hd__nor4b_1)
+   0.13    4.12 v _0844_/Y (sky130_fd_sc_hd__nand2_1)
+   0.30    4.42 v _0845_/X (sky130_fd_sc_hd__a41o_1)
+   0.59    5.00 v hold22/X (sky130_fd_sc_hd__dlygate4sd3_1)
+   0.07    5.08 ^ _0846_/Y (sky130_fd_sc_hd__clkinv_1)
+   0.00    5.08 ^ PSLVERR (out)
+           5.08   data arrival time
+
+  20.00   20.00   clock PCLK (rise edge)
+   0.00   20.00   clock network delay (propagated)
+  -0.20   19.80   clock uncertainty
+   0.00   19.80   clock reconvergence pessimism
+  -2.00   17.80   output external delay
+          17.80   data required time
+---------------------------------------------------------
+          17.80   data required time
+          -5.08   data arrival time
+---------------------------------------------------------
+          12.72   slack (MET)
+
+
+worst slack max 12.72
+===== POST-CTS HOLD TIMING =====
+Startpoint: PWRITE (input port clocked by PCLK)
+Endpoint: PRDATA[6] (output port clocked by PCLK)
+Path Group: PCLK
+Path Type: min
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock PCLK (rise edge)
+   0.00    0.00   clock network delay (propagated)
+   0.00    0.00 ^ input external delay
+   0.00    0.00 ^ PWRITE (in)
+   0.04    0.04 v _0904_/Y (sky130_fd_sc_hd__nor2_1)
+   0.17    0.20 v _0921_/X (sky130_fd_sc_hd__and3_1)
+   0.00    0.20 v PRDATA[6] (out)
+           0.20   data arrival time
+
+   0.00    0.00   clock PCLK (rise edge)
+   0.00    0.00   clock network delay (propagated)
+   0.20    0.20   clock uncertainty
+   0.00    0.20   clock reconvergence pessimism
+   0.00    0.20   output external delay
+           0.20   data required time
+---------------------------------------------------------
+           0.20   data required time
+          -0.20   data arrival time
+---------------------------------------------------------
+           0.00   slack (MET)
+
+
+worst slack min 0.00
+===== CTS COMPLETED =====
