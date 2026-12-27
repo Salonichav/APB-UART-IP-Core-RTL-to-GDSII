@@ -1,0 +1,13 @@
+# Simulator outputs (regenerate from testbenches)
+*.vcd
+*.fst
+*.vvp
+a.out
+sim.out
+*.wlf
+*.log
+# Tool caches and system files
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
